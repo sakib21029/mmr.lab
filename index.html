@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MMR Lab — Molecular &amp; Microbiology Research Laboratory</title>
+  <title>MMR Lab | Molecular Biology, Microbiology &amp; Biomedical Research</title>
   <meta name="description" content="MMR Lab: molecular biology, microbiology, biomedical research and antimicrobial discovery." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
 
+  <!-- Google Analytics 4 (Replace G-XXXXXXXXXX with your ID) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -21,7 +22,7 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* ===== DEFAULT THEME: SCREENSHOT MATCH (Navy + Bright Teal) ===== */
+    /* ===== THEME: SCREENSHOT MATCH (Navy + Bright Teal) ===== */
     :root, html[data-palette="navy"] {
       --navy: #0a2540;
       --navy-deep: #06182c;
@@ -100,8 +101,8 @@
       border: 2px solid var(--primary); flex-shrink: 0;
     }
     .logo { font-weight: 800; font-size: 1.32rem; color: var(--nav-text); white-space: nowrap; }
-    nav ul { display: flex; gap: 18px; list-style: none; flex-wrap: wrap; align-items: center; }
-    nav a { color: rgba(255,255,255,.9); font-size: .93rem; font-weight: 600; transition: .2s; }
+    nav ul { display: flex; gap: 17px; list-style: none; flex-wrap: wrap; align-items: center; }
+    nav a { color: rgba(255,255,255,.9); font-size: .92rem; font-weight: 600; transition: .2s; }
     nav a:hover, nav a.active { color: #38d9a9; text-decoration: none; }
     .nav-join {
       background: var(--primary); color: #fff !important;
@@ -135,19 +136,19 @@
     .page.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
 
-    /* ===== HERO ===== */
+    /* ===== HERO (Render Site Match) ===== */
     .hero {
       position: relative; overflow: hidden;
-      color: #fff; padding: 105px 20px 115px; text-align: center;
+      color: #fff; padding: 110px 20px 120px; text-align: center;
       background:
         linear-gradient(135deg, rgba(10,37,64,.94) 0%, rgba(10,37,64,.80) 52%, rgba(14,165,164,.74) 100%),
         url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     }
     .hero h1 {
-      font-size: 2.85rem; max-width: 920px; margin: 0 auto 20px;
+      font-size: 2.9rem; max-width: 920px; margin: 0 auto 20px;
       line-height: 1.22; font-weight: 800; text-shadow: 0 2px 14px rgba(0,0,0,.35);
     }
-    .hero p { font-size: 1.2rem; max-width: 760px; margin: 0 auto 34px; opacity: .96; font-weight: 500; }
+    .hero p { font-size: 1.22rem; max-width: 760px; margin: 0 auto 34px; opacity: .96; font-weight: 500; }
     .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
     .btn-hero {
       display: inline-block; padding: 14px 32px; border-radius: 999px;
@@ -190,6 +191,18 @@
       background: var(--badge-bg); color: var(--primary-dark); margin-bottom: 10px;
     }
     html[data-theme="dark"] .badge { color: #5eead4; }
+
+    /* ===== PI HIGHLIGHT CARD ===== */
+    .pi-card {
+      display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 5px solid var(--primary); border-radius: 16px;
+      padding: 30px; max-width: 860px; margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+    .pi-card .member-img { width: 110px; height: 110px; font-size: 1.8rem; margin: 0; flex-shrink: 0; }
+    .pi-info { flex: 1; min-width: 240px; }
+    .pi-info h3 { margin-bottom: 4px; font-size: 1.35rem; }
 
     /* ===== STATS ===== */
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; }
@@ -257,7 +270,6 @@
     .modal-section p { color: var(--muted); font-size: .96rem; }
 
     /* ===== PUBLICATIONS ===== */
-    .pub-scroll-wrap { position: relative; }
     .pub-scroll-btns { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
     .scroll-arrow {
       background: var(--card); border: 1px solid var(--border);
@@ -427,6 +439,7 @@ const LAB_DATA = {
   labName: "MMR LAB",
   labFullName: "Molecular & Microbiology Research Laboratory",
   tagline: "Advancing molecular discoveries, microbial research and biomedical innovation for global health challenges.",
+  aboutText: "MMR Lab is a multidisciplinary research laboratory focused on molecular biology, microbiology, biomedical research and antimicrobial discovery. Our mission is to understand biological systems and translate scientific discoveries into solutions for human health.",
   department: "Department of Microbiology",
   university: "University Name",
   cityCountry: "Dhaka, Bangladesh",
@@ -438,6 +451,13 @@ const LAB_DATA = {
     { num: 10, label: "Research Projects" },
     { num: 15, label: "Researchers" },
     { num: 5,  label: "Collaborations" }
+  ],
+
+  researchAreas: [
+    { title: "Molecular Biology", desc: "Gene expression, protein function, and molecular mechanisms of disease.", icon: "🧬" },
+    { title: "Microbiology", desc: "Microbial diversity, pathogenesis, and host–microbe interactions.", icon: "🦠" },
+    { title: "Antimicrobial Discovery", desc: "Novel therapeutics to combat antimicrobial resistance (AMR).", icon: "💊" },
+    { title: "Biomedical Research", desc: "Translational science connecting lab discoveries to public health.", icon: "🔬" }
   ],
 
   team: [
@@ -498,36 +518,4 @@ const LAB_DATA = {
       photo: "",
       tags: ["Global Health", "Epidemiology"],
       scholar: "https://scholar.google.com/",
-      orcid: "https://orcid.org/",
-      rg: ""
-    }
-  ],
-
-  grants: [
-    {
-      title: "Antimicrobial Resistance Surveillance Network",
-      funder: "National Research Foundation",
-      role: "Principal Investigator",
-      award: "$450,000",
-      period: "Active · 2024–2027"
-    },
-    {
-      title: "Novel Antimicrobial Compound Screening",
-      funder: "Ministry of Health Research Grant",
-      role: "Co-Investigator",
-      award: "$280,000",
-      period: "Active · 2023–2026"
-    },
-    {
-      title: "Microbiome Biomarkers for Infectious Disease",
-      funder: "University Internal Fund",
-      role: "Principal Investigator",
-      award: "$120,000",
-      period: "Completed · 2021–2023"
-    }
-  ],
-
-  publications: [
-    {
-      year: "2025",
-     
+      orcid
