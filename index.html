@@ -27,7 +27,6 @@
       --code-bg: #e6f4f4;
     }
 
-    /* DARK / NIGHT MODE */
     html[data-theme="dark"] {
       --bg: #06111c;
       --bg-alt: #0b1d2e;
@@ -46,7 +45,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 18px; /* Bigger, easy-to-read base font */
+      font-size: 18px;
       color: var(--text);
       background: var(--bg);
       line-height: 1.75;
@@ -54,12 +53,11 @@
     }
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
     a { color: var(--primary-dark); text-decoration: none; font-weight: 600; }
     html[data-theme="dark"] a { color: var(--primary); }
     a:hover { text-decoration: underline; }
 
-    /* ===== NAVBAR ===== */
+    /* ===== HEADER & NAV ===== */
     header {
       position: sticky; top: 0; z-index: 200;
       background: var(--nav-bg);
@@ -67,7 +65,7 @@
     }
     .nav {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 24px; max-width: 1280px; margin: 0 auto; gap: 16px;
+      padding: 14px 24px; max-width: 1300px; margin: 0 auto; gap: 14px;
     }
     .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
     .brand-logo {
@@ -76,22 +74,17 @@
       color: var(--navy); font-weight: 900; font-size: .9rem;
       border: 3px solid var(--primary); flex-shrink: 0;
     }
-    .logo { font-weight: 800; font-size: 1.5rem; color: #fff; letter-spacing: .4px; }
+    .logo { font-weight: 800; font-size: 1.45rem; color: #fff; letter-spacing: .4px; }
 
-    nav ul {
-      display: flex; gap: 20px; list-style: none; flex-wrap: wrap; align-items: center;
-    }
-    nav a {
-      color: #f0f7ff; font-size: 1.06rem; /* Larger nav font */
-      font-weight: 700; padding: 6px 2px;
-    }
+    nav ul { display: flex; gap: 17px; list-style: none; flex-wrap: wrap; align-items: center; }
+    nav a { color: #f0f7ff; font-size: 1rem; font-weight: 700; padding: 6px 2px; }
     nav a:hover, nav a.active {
       color: #5eead4; text-decoration: none;
       border-bottom: 2px solid #5eead4;
     }
     .nav-join {
       background: var(--primary); color: #fff !important;
-      padding: 10px 24px; border-radius: 999px; font-weight: 800;
+      padding: 9px 22px; border-radius: 999px; font-weight: 800;
       box-shadow: 0 4px 14px var(--primary-glow);
       border-bottom: none !important;
     }
@@ -100,8 +93,8 @@
     .nav-tools { display: flex; align-items: center; gap: 10px; }
     .icon-btn {
       background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
-      color: #fff; width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem;
+      color: #fff; width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem;
       transition: .2s;
     }
     .icon-btn:hover { background: rgba(255,255,255,.3); }
@@ -115,91 +108,91 @@
     /* ===== HERO ===== */
     .hero {
       position: relative; overflow: hidden; color: #fff;
-      padding: 115px 20px 125px; text-align: center;
+      padding: 110px 20px 120px; text-align: center;
       background: linear-gradient(135deg, rgba(10,37,64,.94) 0%, rgba(10,37,64,.80) 52%, rgba(14,165,164,.74) 100%),
         url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     }
-    .hero h1 { font-size: 3.1rem; max-width: 960px; margin: 0 auto 22px; line-height: 1.2; }
-    .hero p { font-size: 1.3rem; max-width: 800px; margin: 0 auto 38px; }
+    .hero h1 { font-size: 3rem; max-width: 960px; margin: 0 auto 20px; line-height: 1.2; }
+    .hero p { font-size: 1.25rem; max-width: 800px; margin: 0 auto 36px; }
     .hero-btns { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
     .btn-hero {
-      display: inline-block; padding: 15px 34px; border-radius: 999px;
-      font-weight: 800; font-size: 1.08rem; background: var(--primary); color: #fff !important;
+      display: inline-block; padding: 14px 32px; border-radius: 999px;
+      font-weight: 800; font-size: 1.05rem; background: var(--primary); color: #fff !important;
       box-shadow: 0 10px 26px var(--primary-glow); transition: .2s;
     }
     .btn-hero:hover { background: var(--primary-dark); transform: translateY(-2px); text-decoration: none; }
 
     .btn {
-      display: inline-block; padding: 12px 26px; border-radius: 999px;
+      display: inline-block; padding: 11px 24px; border-radius: 999px;
       font-weight: 700; margin: 5px; cursor: pointer; border: 2px solid transparent;
-      font-size: 1rem; font-family: inherit;
+      font-size: .98rem; font-family: inherit;
     }
     .btn-solid { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-solid:hover { background: var(--primary-dark); text-decoration: none; }
 
     /* ===== SECTIONS ===== */
-    section { padding: 78px 20px; }
+    section { padding: 74px 20px; }
     section.alt { background: var(--bg-alt); }
-    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 14px; color: var(--text); }
-    .section-sub { text-align: center; color: var(--muted); max-width: 740px; margin: 0 auto 44px; font-size: 1.1rem; }
+    .section-title { text-align: center; font-size: 2.15rem; margin-bottom: 12px; color: var(--text); }
+    .section-sub { text-align: center; color: var(--muted); max-width: 740px; margin: 0 auto 42px; font-size: 1.06rem; }
 
     /* ===== CARDS & GRID ===== */
-    .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 28px; transition: .25s;
+      padding: 26px; transition: .25s;
     }
     .card:hover { box-shadow: var(--shadow); transform: translateY(-4px); border-color: var(--primary); }
-    .card h3 { margin-bottom: 12px; font-size: 1.25rem; color: var(--text); }
-    .card p { color: var(--muted); font-size: 1.02rem; }
+    .card h3 { margin-bottom: 10px; font-size: 1.2rem; color: var(--text); }
+    .card p { color: var(--muted); font-size: .99rem; }
     .badge {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      font-size: .78rem; font-weight: 800; text-transform: uppercase;
-      background: var(--badge-bg); color: var(--primary-dark); margin-bottom: 12px;
+      display: inline-block; padding: 4px 13px; border-radius: 999px;
+      font-size: .76rem; font-weight: 800; text-transform: uppercase;
+      background: var(--badge-bg); color: var(--primary-dark); margin-bottom: 10px;
     }
     html[data-theme="dark"] .badge { color: #5eead4; }
 
-    /* ===== PI CARD ===== */
+    /* ===== PI / CALLOUT CARD ===== */
     .pi-card {
-      display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
+      display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
       background: var(--card); border: 1px solid var(--border);
       border-left: 6px solid var(--primary); border-radius: 18px;
-      padding: 34px; max-width: 900px; margin: 0 auto; box-shadow: var(--shadow);
+      padding: 30px; max-width: 900px; margin: 0 auto; box-shadow: var(--shadow);
     }
     .member-img {
-      width: 100px; height: 100px; border-radius: 50%;
+      width: 96px; height: 96px; border-radius: 50%;
       object-fit: cover; border: 3px solid var(--primary);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1.55rem; color: #fff;
+      font-weight: 800; font-size: 1.5rem; color: #fff;
       background: linear-gradient(135deg, var(--navy), var(--primary));
     }
-    .pi-card .member-img { width: 120px; height: 120px; font-size: 2rem; margin: 0; flex-shrink: 0; }
-    .pi-info { flex: 1; min-width: 250px; }
-    .pi-info h3 { font-size: 1.5rem; margin-bottom: 6px; }
+    .pi-card .member-img { width: 110px; height: 110px; font-size: 1.8rem; margin: 0; flex-shrink: 0; }
+    .pi-info { flex: 1; min-width: 240px; }
+    .pi-info h3 { font-size: 1.45rem; margin-bottom: 6px; }
 
     /* ===== STATS ===== */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 22px; text-align: center; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
-    .stat-num { font-size: 2.6rem; font-weight: 800; color: var(--primary); }
-    .stat-label { color: var(--muted); font-size: 1rem; font-weight: 600; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 20px; text-align: center; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+    .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+    .stat-label { color: var(--muted); font-size: .98rem; font-weight: 600; }
 
     /* ===== FILTERS ===== */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-bottom: 30px; }
     .chip {
-      padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); cursor: pointer; font-size: .95rem; font-weight: 700;
+      padding: 8px 17px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; font-size: .92rem; font-weight: 700;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* ===== TEAM & PROFILE MODAL ===== */
+    /* ===== TEAM & MODALS ===== */
     .member { text-align: center; cursor: pointer; }
-    .role { color: var(--primary-dark); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .role { color: var(--primary-dark); font-weight: 700; font-size: .96rem; margin-bottom: 6px; }
     html[data-theme="dark"] .role { color: var(--primary); }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
-    .tag { font-size: .8rem; padding: 4px 12px; border-radius: 6px; background: var(--code-bg); color: var(--muted); font-weight: 600; }
-    .profile-links { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 10px; }
+    .tag { font-size: .78rem; padding: 3px 11px; border-radius: 6px; background: var(--code-bg); color: var(--muted); font-weight: 600; }
+    .profile-links { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
     .profile-links a {
-      font-size: .85rem; padding: 6px 13px; border-radius: 8px;
+      font-size: .82rem; padding: 5px 12px; border-radius: 8px;
       border: 1px solid var(--border); color: var(--primary-dark); font-weight: 700; background: var(--card);
     }
     .profile-links a:hover { background: var(--primary); color: #fff !important; text-decoration: none; }
@@ -213,55 +206,55 @@
     .modal-box {
       background: var(--card); border: 1px solid var(--border); border-radius: 20px;
       max-width: 660px; width: 100%; max-height: 88vh; overflow-y: auto;
-      padding: 36px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      padding: 34px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.5);
     }
     .modal-close {
       position: absolute; top: 14px; right: 16px;
       background: var(--bg-alt); border: 1px solid var(--border);
-      color: var(--text); width: 38px; height: 38px; border-radius: 50%;
-      cursor: pointer; font-size: 1.2rem; font-weight: 700;
+      color: var(--text); width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer; font-size: 1.15rem; font-weight: 700;
     }
-    .modal-section { margin-top: 20px; }
-    .modal-section h4 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1rem; text-transform: uppercase; }
+    .modal-section { margin-top: 18px; }
+    .modal-section h4 { color: var(--primary-dark); margin-bottom: 6px; font-size: .95rem; text-transform: uppercase; }
     html[data-theme="dark"] .modal-section h4 { color: var(--primary); }
 
     /* ===== PUBLICATIONS ===== */
-    .pub-scroll-btns { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px; }
+    .pub-scroll-btns { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 14px; }
     .scroll-arrow {
       background: var(--card); border: 1px solid var(--border);
-      color: var(--primary); width: 44px; height: 44px; border-radius: 50%;
-      cursor: pointer; font-weight: 800; font-size: 1.2rem;
+      color: var(--primary); width: 42px; height: 42px; border-radius: 50%;
+      cursor: pointer; font-weight: 800; font-size: 1.15rem;
     }
     .scroll-arrow:hover { background: var(--primary); color: #fff; }
-    .pub-horizontal { display: flex; gap: 22px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 16px; }
-    .pub-horizontal .card { min-width: 360px; max-width: 390px; flex-shrink: 0; }
-    .pub { border-left: 5px solid var(--primary); padding-left: 20px; }
-    .pub-meta { color: var(--muted); font-size: .93rem; }
-    .pub-actions { margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .pub-horizontal { display: flex; gap: 20px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 14px; }
+    .pub-horizontal .card { min-width: 350px; max-width: 380px; flex-shrink: 0; }
+    .pub { border-left: 5px solid var(--primary); padding-left: 18px; }
+    .pub-meta { color: var(--muted); font-size: .9rem; }
+    .pub-actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .scholar-btn {
-      display: inline-flex; align-items: center; padding: 6px 14px;
+      display: inline-flex; align-items: center; padding: 6px 13px;
       border-radius: 999px; background: var(--badge-bg); color: var(--primary-dark) !important;
-      font-size: .85rem; font-weight: 800;
+      font-size: .82rem; font-weight: 800;
     }
     .scholar-btn:hover { background: var(--primary); color: #fff !important; text-decoration: none; }
     .bib-btn {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: .82rem; font-weight: 700;
+      padding: 5px 13px; border-radius: 999px; cursor: pointer; font-size: .8rem; font-weight: 700;
     }
     .bib-btn:hover { border-color: var(--primary); color: var(--primary); }
 
     /* ===== GALLERY ===== */
-    .gallery-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .gallery-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
     .gallery-item {
       position: relative; overflow: hidden; border-radius: 16px;
-      height: 220px; cursor: pointer; border: 1px solid var(--border);
+      height: 215px; cursor: pointer; border: 1px solid var(--border);
     }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
     .gallery-item:hover img { transform: scale(1.08); }
     .gallery-caption {
       position: absolute; inset: auto 0 0 0;
       background: linear-gradient(to top, rgba(6,24,44,.9), transparent);
-      color: #fff; padding: 32px 16px 14px; font-size: .95rem; font-weight: 700;
+      color: #fff; padding: 30px 14px 12px; font-size: .92rem; font-weight: 700;
     }
     .lightbox {
       position: fixed; inset: 0; z-index: 1001;
@@ -270,100 +263,73 @@
     }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 14px; }
-    .lightbox p { color: #e6f0f8; margin-top: 16px; font-weight: 700; font-size: 1.05rem; }
+    .lightbox p { color: #e6f0f8; margin-top: 14px; font-weight: 700; }
     .lightbox-close {
       position: absolute; top: 20px; right: 24px;
       background: rgba(255,255,255,.18); color: #fff; border: none;
-      width: 46px; height: 46px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
+      width: 44px; height: 44px; border-radius: 50%; font-size: 1.35rem; cursor: pointer;
     }
 
     /* ===== FORMS & ACCORDION ===== */
-    form { display: grid; gap: 16px; max-width: 660px; margin: 0 auto; }
+    form { display: grid; gap: 15px; max-width: 660px; margin: 0 auto; }
     input, textarea, select {
-      width: 100%; padding: 14px 16px; border-radius: 12px;
+      width: 100%; padding: 13px 15px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      font-size: 1rem; font-family: inherit;
+      font-size: .98rem; font-family: inherit;
     }
-    textarea { min-height: 140px; resize: vertical; }
-    .form-msg { text-align: center; font-size: 1rem; margin-top: 10px; font-weight: 600; }
+    textarea { min-height: 135px; resize: vertical; }
+    .form-msg { text-align: center; font-size: .96rem; margin-top: 8px; font-weight: 600; }
 
     .acc { max-width: 820px; margin: 0 auto; }
-    .acc-item {
-      border: 1px solid var(--border); border-radius: 14px;
-      margin-bottom: 12px; overflow: hidden; background: var(--card);
-    }
-    .acc-head {
-      padding: 18px 22px; cursor: pointer; font-weight: 700; font-size: 1.05rem;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .acc-body { display: none; padding: 0 22px 18px; color: var(--muted); font-size: 1rem; }
+    .acc-item { border: 1px solid var(--border); border-radius: 13px; margin-bottom: 11px; overflow: hidden; background: var(--card); }
+    .acc-head { padding: 17px 20px; cursor: pointer; font-weight: 700; font-size: 1.02rem; display: flex; justify-content: space-between; align-items: center; }
+    .acc-body { display: none; padding: 0 20px 16px; color: var(--muted); font-size: .97rem; }
     .acc-item.open .acc-body { display: block; }
-    .plus { color: var(--primary); font-size: 1.4rem; font-weight: 800; }
+    .plus { color: var(--primary); font-size: 1.35rem; font-weight: 800; }
 
     /* ===== CTA & FOOTER ===== */
-    .cta {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: #fff; text-align: center; padding: 80px 20px;
-    }
-    .cta h2 { font-size: 2.3rem; margin-bottom: 14px; }
-    .cta p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 28px; }
+    .cta { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%); color: #fff; text-align: center; padding: 76px 20px; }
+    .cta h2 { font-size: 2.2rem; margin-bottom: 12px; }
+    .cta p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 26px; }
 
-    footer { background: var(--navy-deep); color: #cbd8e6; padding: 64px 20px 24px; }
-    .footer-grid { display: grid; gap: 40px; grid-template-columns: 2fr 1fr 1fr; max-width: 1200px; margin: 0 auto; }
-    footer h4 { color: #fff; margin-bottom: 16px; font-size: 1.15rem; }
+    footer { background: var(--navy-deep); color: #cbd8e6; padding: 60px 20px 22px; }
+    .footer-grid { display: grid; gap: 36px; grid-template-columns: 2fr 1fr 1fr; max-width: 1200px; margin: 0 auto; }
+    footer h4 { color: #fff; margin-bottom: 14px; font-size: 1.1rem; }
     footer ul { list-style: none; }
-    footer ul li { margin-bottom: 10px; }
-    footer a { color: #a8c1d6; font-size: 1rem; }
+    footer ul li { margin-bottom: 8px; }
+    footer a { color: #a8c1d6; font-size: .98rem; }
     footer a:hover { color: #fff; }
-    .footer-bottom {
-      text-align: center; border-top: 1px solid rgba(255,255,255,.12);
-      margin-top: 44px; padding-top: 22px; font-size: .95rem; color: #88a6c2;
-    }
+    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,.12); margin-top: 40px; padding-top: 20px; font-size: .92rem; color: #88a6c2; }
 
     /* ===== RIGHT-MIDDLE FLOATING GO-TO-TOP BUTTON ===== */
     #topBtn {
-      position: fixed;
-      right: 24px;
-      top: 50%;
-      transform: translateY(-50%) translateX(18px);
-      z-index: 999;
-      width: 54px; height: 54px;
-      border-radius: 50%;
-      border: 3px solid var(--primary);
-      background: var(--navy);
-      color: #fff;
-      font-size: 1.45rem;
-      font-weight: 900;
-      cursor: pointer;
+      position: fixed; right: 22px; top: 50%;
+      transform: translateY(-50%) translateX(18px); z-index: 999;
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 3px solid var(--primary); background: var(--navy); color: #fff;
+      font-size: 1.4rem; font-weight: 900; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 28px var(--primary-glow);
-      opacity: 0; pointer-events: none;
-      transition: opacity .25s, transform .25s, background .2s;
+      box-shadow: 0 10px 26px var(--primary-glow);
+      opacity: 0; pointer-events: none; transition: .25s;
     }
-    #topBtn.show {
-      opacity: 1; pointer-events: auto;
-      transform: translateY(-50%) translateX(0);
-    }
-    #topBtn:hover {
-      background: var(--primary); color: #fff;
-      transform: translateY(-50%) scale(1.1);
-    }
+    #topBtn.show { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
+    #topBtn:hover { background: var(--primary); }
 
     @media (max-width: 900px) {
       .footer-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.15rem; }
-      .hero p { font-size: 1.1rem; }
-      .section-title { font-size: 1.75rem; }
+      .hero h1 { font-size: 2.1rem; }
+      .hero p { font-size: 1.08rem; }
+      .section-title { font-size: 1.7rem; }
       body { font-size: 17px; }
       .hamburger { display: inline-flex; }
       nav ul {
-        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        display: none; position: absolute; top: 74px; left: 0; right: 0;
         flex-direction: column; background: var(--navy-deep);
         border-bottom: 3px solid var(--primary);
-        padding: 18px 26px; gap: 16px;
+        padding: 16px 24px; gap: 14px;
       }
       nav ul.open { display: flex; }
-      #topBtn { right: 14px; width: 48px; height: 48px; }
+      #topBtn { right: 14px; width: 46px; height: 46px; }
     }
   </style>
 </head>
@@ -381,6 +347,7 @@
         <li><a href="#home" data-nav="home">Home</a></li>
         <li><a href="#research" data-nav="research">Research</a></li>
         <li><a href="#team" data-nav="team">Team</a></li>
+        <li><a href="#alumni" data-nav="alumni">Alumni</a></li>
         <li><a href="#publications" data-nav="publications">Publications</a></li>
         <li><a href="#projects" data-nav="projects">Projects</a></li>
         <li><a href="#gallery" data-nav="gallery">Gallery</a></li>
@@ -408,6 +375,7 @@
     </div>
   </section>
 
+  <!-- PRINCIPAL INVESTIGATOR -->
   <section class="alt">
     <div class="container">
       <h2 class="section-title">Principal Investigator</h2>
@@ -428,6 +396,7 @@
     </div>
   </section>
 
+  <!-- RESEARCH AREAS -->
   <section>
     <div class="container">
       <h2 class="section-title">Our Research Areas</h2>
@@ -441,7 +410,33 @@
     </div>
   </section>
 
+  <!-- RESEARCH HIGHLIGHTS SPOTLIGHT -->
   <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Research Highlights</h2>
+      <p class="section-sub">Flagship projects and discoveries making an impact in global health.</p>
+      <div class="grid">
+        <div class="card" style="border-top:4px solid var(--primary);">
+          <span class="badge">Spotlight Project</span>
+          <h3>AMR Surveillance Network</h3>
+          <p>Multi-center tracking of antimicrobial resistance patterns in clinical isolates to guide national treatment policies.</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--primary);">
+          <span class="badge">Featured Paper</span>
+          <h3>Novel Antimicrobial Compounds</h3>
+          <p>Screening natural and synthetic compounds for activity against drug-resistant bacterial pathogens.</p>
+        </div>
+        <div class="card" style="border-top:4px solid var(--primary);">
+          <span class="badge">Innovation</span>
+          <h3>Microbiome Biomarkers</h3>
+          <p>Identifying microbial signatures that correlate with infectious disease progression and treatment response.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
     <div class="container">
       <h2 class="section-title">About MMR Lab</h2>
       <p class="section-sub">MMR Lab is a multidisciplinary research laboratory focused on molecular biology, microbiology, biomedical research and antimicrobial discovery. Our mission is to understand biological systems and translate scientific discoveries into solutions for human health.</p>
@@ -453,22 +448,11 @@
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <h2 class="section-title">Research Projects</h2>
-      <p class="section-sub">Ongoing and completed research initiatives.</p>
-      <div class="grid">
-        <div class="card"><span class="badge">Active</span><h3>AMR Surveillance Network</h3><p>Tracking resistance patterns in clinical isolates to guide treatment.</p></div>
-        <div class="card"><span class="badge">Active</span><h3>Novel Antimicrobial Screening</h3><p>Identifying candidate compounds from natural and synthetic sources.</p></div>
-        <div class="card"><span class="badge">Completed</span><h3>Microbiome Biomarkers</h3><p>Discovering microbial signatures associated with disease states.</p></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- FEATURED PAPERS -->
   <section class="alt">
     <div class="container">
-      <h2 class="section-title">Latest Publications</h2>
-      <p class="section-sub">Selected peer-reviewed outputs from our lab.</p>
+      <h2 class="section-title">Featured Research Papers</h2>
+      <p class="section-sub">Recent peer-reviewed publications from MMR Lab.</p>
       <div class="pub-scroll-btns">
         <button class="scroll-arrow" onclick="scrollPubs(-1)">‹</button>
         <button class="scroll-arrow" onclick="scrollPubs(1)">›</button>
@@ -476,21 +460,21 @@
       <div class="pub-horizontal" id="homePubs">
         <div class="card pub">
           <span class="badge">2025 · Article</span>
-          <h3>AMR surveillance in clinical isolates: a multi-center study</h3>
+          <h3>Antimicrobial resistance surveillance in clinical isolates</h3>
           <p class="pub-meta">Author A, Author B, Lab PI · J. Antimicrob. Chemother.</p>
           <div class="pub-actions">
             <a href="https://doi.org/10.1093/jac/dkad123" target="_blank">DOI ↗</a>
-            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
+            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Google Scholar ↗</a>
             <button class="bib-btn" onclick="copyBib('10.1093/jac/dkad123', this)">BibTeX</button>
           </div>
         </div>
         <div class="card pub">
           <span class="badge">2024 · Review</span>
           <h3>Host–microbe interactions in infectious disease</h3>
-          <p class="pub-meta">Author A, Lab PI · Nat. Rev. Microbiol.</p>
+          <p class="pub-meta">Author A, Lab PI · Nature Reviews Microbiology</p>
           <div class="pub-actions">
             <a href="https://doi.org/10.1038/s41579-023-00999-9" target="_blank">DOI ↗</a>
-            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
+            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Google Scholar ↗</a>
             <button class="bib-btn" onclick="copyBib('10.1038/s41579-023-00999-9', this)">BibTeX</button>
           </div>
         </div>
@@ -500,7 +484,7 @@
           <p class="pub-meta">Author B, Lab PI · Antimicrob. Agents Chemother.</p>
           <div class="pub-actions">
             <a href="https://doi.org/10.1128/aac.01234-23" target="_blank">DOI ↗</a>
-            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
+            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Google Scholar ↗</a>
             <button class="bib-btn" onclick="copyBib('10.1128/aac.01234-23', this)">BibTeX</button>
           </div>
         </div>
@@ -508,6 +492,37 @@
     </div>
   </section>
 
+  <!-- GOOGLE SCHOLAR METRICS -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Google Scholar Impact</h2>
+      <p class="section-sub">Citation metrics from our lab's Google Scholar profile.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Citations</div></div>
+        <div class="stat"><div class="stat-num">8</div><div class="stat-label">h-index</div></div>
+        <div class="stat"><div class="stat-num">6</div><div class="stat-label">i10-index</div></div>
+        <div class="stat"><div class="stat-num">25+</div><div class="stat-label">Publications</div></div>
+      </div>
+      <p style="text-align:center;margin-top:24px;">
+        <a class="btn btn-solid" href="https://scholar.google.com/" target="_blank">View Google Scholar Profile ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- NEWS & UPDATES -->
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Latest News &amp; Updates</h2>
+      <p class="section-sub">Recent activities, awards, and events from MMR Lab.</p>
+      <div class="grid">
+        <div class="card"><span class="badge">2026 · Award</span><h3>Best Research Paper Award</h3><p>MMR Lab received recognition at the National Microbiology Conference 2026.</p></div>
+        <div class="card"><span class="badge">2025 · Event</span><h3>Workshop on AMR Surveillance</h3><p>Two-day workshop for graduate students and lab researchers.</p></div>
+        <div class="card"><span class="badge">2025 · Collaboration</span><h3>New International Collaboration</h3><p>Partnered with a global health research network for AMR monitoring.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT COUNTERS -->
   <section>
     <div class="container">
       <h2 class="section-title">Research Impact</h2>
@@ -521,6 +536,24 @@
     </div>
   </section>
 
+  <!-- OPEN POSITIONS CALLOUT -->
+  <section class="alt">
+    <div class="container">
+      <div class="pi-card" style="max-width: 980px;">
+        <div class="member-img" style="background: linear-gradient(135deg, #0ea5a4, #0a2540);">🎓</div>
+        <div class="pi-info">
+          <h3>We Are Accepting Students &amp; Postdocs</h3>
+          <p>MMR Lab is accepting motivated MSc/PhD students and postdocs interested in molecular biology, microbiology, and antimicrobial discovery.</p>
+          <div class="profile-links" style="justify-content:flex-start; margin-top:14px;">
+            <a href="#join" data-link="join">Apply Now →</a>
+            <a href="#contact" data-link="contact">Contact PI</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
   <section class="cta">
     <h2>Advancing Discoveries For A Healthier Future</h2>
     <p>MMR Lab is dedicated to innovative research in molecular biology, microbiology, and biomedical sciences.</p>
@@ -587,6 +620,31 @@
   </section>
 </div>
 
+<!-- ===================== ALUMNI PAGE ===================== -->
+<div class="page" id="alumni">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Alumni &amp; Success Stories</h2>
+      <p class="section-sub">Former MMR Lab members who are now advancing science worldwide. Click any card to read their full success story.</p>
+      <div class="filter-bar" id="alumniFilters">
+        <button class="chip active" data-filter="all">All Alumni</button>
+        <button class="chip" data-filter="phd">PhD Graduates</button>
+        <button class="chip" data-filter="msc">MSc Graduates</button>
+        <button class="chip" data-filter="postdoc">Former Postdocs</button>
+      </div>
+      <div class="grid" id="alumniGrid"></div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Featured Success Stories</h2>
+      <p class="section-sub">How MMR Lab training shaped their research careers.</p>
+      <div class="grid" id="storiesGrid"></div>
+    </div>
+  </section>
+</div>
+
 <!-- ===================== PUBLICATIONS PAGE ===================== -->
 <div class="page" id="publications">
   <section>
@@ -641,13 +699,13 @@
     <div class="container">
       <h2 class="section-title">Join Our Lab</h2>
       <p class="section-sub">We welcome motivated students, postdocs, and collaborators.</p>
-      <div class="grid" style="margin-bottom:50px;">
+      <div class="grid" style="margin-bottom:48px;">
         <div class="card"><h3>Graduate Students</h3><p>Opportunities for MSc and PhD candidates in molecular and microbiology research.</p></div>
         <div class="card"><h3>Postdoctoral Fellows</h3><p>Funded and fellowship-based positions in our core research areas.</p></div>
         <div class="card"><h3>Undergraduates</h3><p>Hands-on summer and semester research internships.</p></div>
       </div>
 
-      <h3 style="text-align:center;font-size:1.5rem;margin-bottom:20px;">Application Form</h3>
+      <h3 style="text-align:center;font-size:1.45rem;margin-bottom:18px;">Application Form</h3>
       <form id="applyForm" action="https://formspree.io/f/mwlbqnyn" method="POST">
         <input type="text" name="name" placeholder="Full name" required>
         <input type="email" name="email" placeholder="Email address" required>
@@ -663,7 +721,7 @@
         <div class="form-msg" id="applyMsg"></div>
       </form>
 
-      <h3 style="text-align:center;font-size:1.5rem;margin-top:60px;margin-bottom:20px;">Frequently Asked Questions</h3>
+      <h3 style="text-align:center;font-size:1.45rem;margin-top:58px;margin-bottom:18px;">Frequently Asked Questions</h3>
       <div class="acc">
         <div class="acc-item">
           <div class="acc-head">What are the eligibility requirements? <span class="plus">+</span></div>
@@ -702,7 +760,7 @@
         <div class="form-msg" id="contactMsg"></div>
       </form>
 
-      <div class="grid" style="margin-top:50px;">
+      <div class="grid" style="margin-top:48px;">
         <div class="card"><h3>📧 Email</h3><p><a href="mailto:mmrlab@example.com">mmrlab@example.com</a></p></div>
         <div class="card"><h3>📞 Phone</h3><p>+880 1XXX-XXXXXX</p></div>
         <div class="card"><h3>📍 Location</h3><p>Department of Microbiology, University Name, Dhaka, Bangladesh</p></div>
@@ -726,6 +784,7 @@
         <li><a href="#home" data-link="home">Home</a></li>
         <li><a href="#research" data-link="research">Research</a></li>
         <li><a href="#team" data-link="team">Team</a></li>
+        <li><a href="#alumni" data-link="alumni">Alumni</a></li>
         <li><a href="#publications" data-link="publications">Publications</a></li>
         <li><a href="#gallery" data-link="gallery">Gallery</a></li>
         <li><a href="#join" data-link="join">Join Us</a></li>
@@ -747,7 +806,7 @@
 <!-- RIGHT-MIDDLE GO TO TOP BUTTON -->
 <button id="topBtn" title="Go to top">↑</button>
 
-<!-- PROFILE MODAL -->
+<!-- PROFILE / STORY MODAL -->
 <div class="modal-overlay" id="profileModal">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">✕</button>
@@ -796,6 +855,54 @@ const TEAM = [
     longBio: "Coordinates multi-center surveillance networks and international grant collaborations.",
     email: "chowdhury@example.com", tags: ["Global Health", "Epidemiology"],
     scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: ""
+  }
+];
+
+const ALUMNI = [
+  {
+    name: "Dr. Nusrat Jahan", type: "phd", role: "PhD Graduate (2022)",
+    current: "Postdoctoral Fellow, Johns Hopkins University",
+    degree: "PhD in Molecular Microbiology",
+    bio: "Now researching rapid diagnostics for drug-resistant TB.",
+    story: "During her PhD at MMR Lab, Dr. Nusrat developed novel molecular assays for rapid detection of multidrug-resistant tuberculosis. She published 6 peer-reviewed papers and won the National Young Scientist Award. She is now a postdoctoral fellow at Johns Hopkins University.",
+    tags: ["Diagnostics", "TB", "Molecular Assays"],
+    scholar: "https://scholar.google.com/", linkedin: "https://linkedin.com/"
+  },
+  {
+    name: "Dr. Tanvir Hossain", type: "postdoc", role: "Former Postdoc (2021–2023)",
+    current: "Assistant Professor, University of Dhaka",
+    degree: "PhD in Biomedical Science",
+    bio: "Leads an independent research group on AMR genomics.",
+    story: "Dr. Tanvir worked on genome sequencing and AMR profiling of clinical isolates at MMR Lab. He secured a national grant and joined the University of Dhaka as Assistant Professor, continuing AMR research.",
+    tags: ["Genomics", "AMR", "Sequencing"],
+    scholar: "https://scholar.google.com/", linkedin: "https://linkedin.com/"
+  },
+  {
+    name: "Sadia Islam", type: "msc", role: "MSc Graduate (2023)",
+    current: "PhD Candidate, University of Edinburgh",
+    degree: "MSc in Microbiology",
+    bio: "Pursuing PhD in host–microbe interactions.",
+    story: "Sadia completed her MSc thesis on host immune response to bacterial pathogens at MMR Lab. Her work resulted in a first-author publication. She is now pursuing a PhD at the University of Edinburgh on microbiome and immunity.",
+    tags: ["Immunology", "Microbiome"],
+    scholar: "https://scholar.google.com/", linkedin: "https://linkedin.com/"
+  }
+];
+
+const STORIES = [
+  {
+    title: "From MMR Lab to Johns Hopkins",
+    name: "Dr. Nusrat Jahan",
+    text: "MMR Lab gave me the scientific foundation and mentorship to compete globally. The hands-on molecular diagnostics training changed my career."
+  },
+  {
+    title: "Leading AMR Research in Bangladesh",
+    name: "Dr. Tanvir Hossain",
+    text: "The collaborative environment at MMR Lab helped me design independent grant proposals and build my own research group."
+  },
+  {
+    title: "Publishing First-Author Paper as MSc Student",
+    name: "Sadia Islam",
+    text: "At MMR Lab, I learned not just lab techniques but scientific writing and critical thinking — which opened doors to a PhD abroad."
   }
 ];
 
@@ -888,7 +995,7 @@ teamGrid.innerHTML = TEAM.map((m, i) => {
   if (m.rg) links.push(`<a href="${m.rg}" target="_blank">ResearchGate</a>`);
   return `
     <div class="card member" data-role="${m.type}" onclick="openProfile(${i})">
-      <div class="member-img" style="margin:0 auto 16px;">${initials}</div>
+      <div class="member-img" style="margin:0 auto 14px;">${initials}</div>
       <h3>${m.name}</h3>
       <div class="role">${m.role} · ${m.degree}</div>
       <p>${m.bio}</p>
@@ -909,34 +1016,63 @@ function openProfile(idx) {
   document.getElementById('modalContent').innerHTML = `
     <div class="pi-card" style="box-shadow:none;padding:0;border:none;background:transparent;flex-direction:column;text-align:center;">
       <div class="member-img" style="margin:0 auto 14px;">${initials}</div>
-      <h3 style="font-size:1.5rem;margin-bottom:4px;">${m.name}</h3>
+      <h3 style="font-size:1.45rem;margin-bottom:4px;">${m.name}</h3>
       <div class="role">${m.role} · ${m.degree}</div>
       <div class="tag-list">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
     </div>
-    <div class="modal-section">
-      <h4>Biography</h4>
-      <p>${m.longBio}</p>
-    </div>
-    <div class="modal-section">
-      <h4>Research Interests</h4>
-      <p>${m.tags.join(", ")}</p>
-    </div>
-    <div class="modal-section">
-      <h4>Profiles &amp; Contact</h4>
-      <div class="profile-links" style="justify-content:flex-start;">${links.join('')}</div>
-    </div>
+    <div class="modal-section"><h4>Biography</h4><p>${m.longBio}</p></div>
+    <div class="modal-section"><h4>Research Interests</h4><p>${m.tags.join(", ")}</p></div>
+    <div class="modal-section"><h4>Profiles &amp; Contact</h4><div class="profile-links" style="justify-content:flex-start;">${links.join('')}</div></div>
   `;
   document.getElementById('profileModal').classList.add('open');
 }
 
-function closeModal() {
-  document.getElementById('profileModal').classList.remove('open');
-}
-document.getElementById('profileModal').addEventListener('click', e => {
-  if (e.target.id === 'profileModal') closeModal();
-});
+/* ===================== 5. RENDER ALUMNI & STORIES ===================== */
+const alumniGrid = document.getElementById('alumniGrid');
+alumniGrid.innerHTML = ALUMNI.map((a, i) => {
+  const initials = a.name.replace(/Dr\.?\s*/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  return `
+    <div class="card member" data-alum="${a.type}" onclick="openAlumni(${i})">
+      <div class="member-img" style="margin:0 auto 14px;">${initials}</div>
+      <h3>${a.name}</h3>
+      <div class="role">${a.role}</div>
+      <p><strong>Now:</strong> ${a.current}</p>
+      <p style="margin-top:6px;">${a.bio}</p>
+      <div class="tag-list">${a.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>`;
+}).join('');
 
-/* ===================== 5. RENDER PUBLICATIONS ===================== */
+function openAlumni(idx) {
+  const a = ALUMNI[idx];
+  const initials = a.name.replace(/Dr\.?\s*/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const links = [];
+  if (a.scholar) links.push(`<a href="${a.scholar}" target="_blank">Google Scholar ↗</a>`);
+  if (a.linkedin) links.push(`<a href="${a.linkedin}" target="_blank">LinkedIn ↗</a>`);
+  document.getElementById('modalContent').innerHTML = `
+    <div class="pi-card" style="box-shadow:none;padding:0;border:none;background:transparent;flex-direction:column;text-align:center;">
+      <div class="member-img" style="margin:0 auto 14px;">${initials}</div>
+      <h3 style="font-size:1.45rem;margin-bottom:4px;">${a.name}</h3>
+      <div class="role">${a.role}</div>
+      <p style="font-weight:700;color:var(--primary);margin-top:6px;">${a.current}</p>
+    </div>
+    <div class="modal-section"><h4>Success Story</h4><p>${a.story}</p></div>
+    <div class="modal-section"><h4>Research Areas</h4><p>${a.tags.join(", ")}</p></div>
+    <div class="modal-section"><h4>Connect</h4><div class="profile-links" style="justify-content:flex-start;">${links.join('')}</div></div>
+  `;
+  document.getElementById('profileModal').classList.add('open');
+}
+
+const storiesGrid = document.getElementById('storiesGrid');
+storiesGrid.innerHTML = STORIES.map(s => `
+  <div class="card" style="border-left:5px solid var(--primary);">
+    <span class="badge">Success Story</span>
+    <h3>${s.title}</h3>
+    <p style="font-style:italic;margin:10px 0;">"${s.text}"</p>
+    <p style="font-weight:700;color:var(--primary-dark);">— ${s.name}</p>
+  </div>
+`).join('');
+
+/* ===================== 6. RENDER PUBLICATIONS ===================== */
 const pubGrid = document.getElementById('pubGrid');
 pubGrid.innerHTML = PUBS.map(p => `
   <div class="card pub" data-year="${p.year}" data-type="${p.type}">
@@ -951,7 +1087,7 @@ pubGrid.innerHTML = PUBS.map(p => `
   </div>
 `).join('');
 
-/* ===================== 6. RENDER GALLERY ===================== */
+/* ===================== 7. RENDER GALLERY ===================== */
 const galleryGrid = document.getElementById('galleryGrid');
 galleryGrid.innerHTML = GALLERY.map((g, i) => `
   <div class="gallery-item" onclick="openLightbox(${i})">
@@ -972,7 +1108,7 @@ document.getElementById('lightbox').addEventListener('click', e => {
   if (e.target.id === 'lightbox') closeLightbox();
 });
 
-/* ===================== 7. FILTERS ===================== */
+/* ===================== 8. FILTERS ===================== */
 function setupFilter(containerId, gridId, attr) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -990,10 +1126,11 @@ function setupFilter(containerId, gridId, attr) {
   });
 }
 setupFilter('teamFilters', 'teamGrid', 'role');
+setupFilter('alumniFilters', 'alumniGrid', 'alum');
 setupFilter('pubFilters', 'pubGrid', 'year');
 setupFilter('projFilters', 'projGrid', 'status');
 
-/* ===================== 8. COUNTERS ===================== */
+/* ===================== 9. COUNTERS ===================== */
 const counters = document.querySelectorAll('[data-count]');
 const io = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -1012,18 +1149,18 @@ const io = new IntersectionObserver(entries => {
 }, { threshold: 0.4 });
 counters.forEach(c => io.observe(c));
 
-/* ===================== 9. ACCORDION ===================== */
+/* ===================== 10. ACCORDION ===================== */
 document.querySelectorAll('.acc-head').forEach(h => {
   h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
 });
 
-/* ===================== 10. SCROLL PUBS ===================== */
+/* ===================== 11. SCROLL PUBS ===================== */
 function scrollPubs(dir) {
   const el = document.getElementById('homePubs');
   if (el) el.scrollBy({ left: dir * 380, behavior: 'smooth' });
 }
 
-/* ===================== 11. BIBTEX COPY ===================== */
+/* ===================== 12. BIBTEX COPY ===================== */
 function copyBib(doi, btn) {
   const text = `@article{${doi.replace(/[^a-zA-Z0-9]/g, '')},\n  doi = {${doi}}\n}`;
   navigator.clipboard.writeText(text).then(() => {
@@ -1033,22 +1170,17 @@ function copyBib(doi, btn) {
   });
 }
 
-/* ===================== 12. FORMS (Formspree) ===================== */
+/* ===================== 13. FORMSPREE FORMS ===================== */
 function setupForm(formId, msgId) {
   const form = document.getElementById(formId);
   if (!form) return;
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const msg = document.getElementById(msgId);
-    const action = form.getAttribute('action');
-    if (action.includes('YOUR_FORM_ID')) {
-      msg.textContent = '⚠️ Replace YOUR_FORM_ID with your Formspree ID.';
-      msg.style.color = '#b45309';
-      return;
-    }
     msg.textContent = 'Sending...';
+    msg.style.color = 'var(--muted)';
     try {
-      const res = await fetch(action, {
+      const res = await fetch(form.getAttribute('action'), {
         method: 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' }
@@ -1070,13 +1202,21 @@ function setupForm(formId, msgId) {
 setupForm('applyForm', 'applyMsg');
 setupForm('contactForm', 'contactMsg');
 
-/* ===================== 13. RIGHT-MIDDLE GO-TO-TOP BUTTON ===================== */
+/* ===================== 14. RIGHT-MIDDLE GO-TO-TOP BUTTON ===================== */
 const topBtn = document.getElementById('topBtn');
 window.addEventListener('scroll', () => {
-  topBtn.classList.toggle('show', window.scrollY > 250);
+  topBtn.classList.toggle('show', window.scrollY > 240);
 });
 topBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ===================== 15. CLOSE MODAL ON OVERLAY CLICK ===================== */
+function closeModal() {
+  document.getElementById('profileModal').classList.remove('open');
+}
+document.getElementById('profileModal').addEventListener('click', e => {
+  if (e.target.id === 'profileModal') closeModal();
 });
 </script>
 
