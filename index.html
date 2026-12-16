@@ -1,17 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MMR Lab — Molecular &amp; Microbiology Research Laboratory</title>
-  <meta name="description" content="MMR Lab: molecular biology, microbiology, biomedical research and antimicrobial discovery." />
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Google Analytics 4 (Replace G-XXXXXXXXXX with your ID) -->
+  <!-- ===== GOOGLE ANALYTICS 4 (Optional) ===== -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -20,360 +11,180 @@
     gtag('config', 'G-XXXXXXXXXX');
   </script>
 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="siteTitle">MMR Lab — Molecular &amp; Microbiology Research Laboratory</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    /* ===== DEFAULT THEME: SCREENSHOT MATCH (Navy + Bright Teal) ===== */
-    :root, html[data-palette="navy"] {
-      --navy: #0a2540;
-      --navy-deep: #06182c;
-      --primary: #0ea5a4;
-      --primary-dark: #0b8483;
-      --primary-glow: rgba(14, 165, 164, 0.25);
-      --bg: #f7fafc;
-      --bg-alt: #eef4f8;
-      --card: #ffffff;
-      --text: #102a43;
-      --muted: #486581;
-      --border: #d9e2ec;
-      --shadow: 0 12px 32px rgba(10, 37, 64, 0.10);
-      --badge-bg: #e0f2f1;
-      --nav-bg: rgba(10, 37, 64, 0.96);
-      --nav-text: #ffffff;
-      --code-bg: #e6f4f4;
-      --font-head: 'Plus Jakarta Sans', sans-serif;
-      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    :root {
+      --primary: #0f766e; --primary-dark: #0d5e58; --accent: #14b8a6;
+      --bg: #ffffff; --bg-alt: #f9fafb; --card: #ffffff;
+      --text: #1f2937; --muted: #6b7280; --border: #e5e7eb;
+      --shadow: 0 8px 24px rgba(0,0,0,.08); --code-bg: #f3f4f6;
+      --nav-bg: rgba(255,255,255,.85);
     }
-
-    /* Optional palettes */
-    html[data-palette="forest"] {
-      --navy: #0f3d2e;
-      --navy-deep: #09281e;
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --primary-glow: rgba(16, 185, 129, 0.25);
-      --badge-bg: #d1fae5;
-      --nav-bg: rgba(15, 61, 46, 0.96);
-      --code-bg: #e2f5ee;
-      --text: #102a22;
-      --muted: #4a6b5f;
-    }
-    html[data-palette="purple"] {
-      --navy: #2e1065;
-      --navy-deep: #1e0a45;
-      --primary: #8b5cf6;
-      --primary-dark: #7c3aed;
-      --primary-glow: rgba(139, 92, 246, 0.25);
-      --badge-bg: #ede9fe;
-      --nav-bg: rgba(46, 16, 101, 0.96);
-      --code-bg: #f1ecfe;
-      --text: #1e1b4b;
-      --muted: #5b5680;
-    }
-    html[data-palette="ocean"] {
-      --navy: #0c4a6e;
-      --navy-deep: #082f49;
-      --primary: #0ea5e9;
-      --primary-dark: #0284c7;
-      --primary-glow: rgba(14, 165, 233, 0.25);
-      --badge-bg: #e0f2fe;
-      --nav-bg: rgba(12, 74, 110, 0.96);
-      --code-bg: #e0f2fe;
-      --text: #0c2d48;
-      --muted: #476788;
-    }
-
     html[data-theme="dark"] {
-      --bg: #07131f;
-      --bg-alt: #0c1f33;
-      --card: #10263d;
-      --text: #e6f0f8;
-      --muted: #9fb3c8;
-      --border: #1c3a57;
-      --shadow: 0 12px 32px rgba(0,0,0,.55);
-      --badge-bg: #143a52;
-      --code-bg: #14344c;
+      --bg: #0b1220; --bg-alt: #0f172a; --card: #111a2e;
+      --text: #e5e7eb; --muted: #94a3b8; --border: #1e293b;
+      --shadow: 0 8px 24px rgba(0,0,0,.5); --code-bg: #0b1220;
+      --nav-bg: rgba(11,18,32,.85);
     }
-
     html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font-body);
-      font-size: 16.5px;
-      color: var(--text);
-      background: var(--bg);
-      line-height: 1.7;
-      transition: background .3s, color .3s;
-    }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
-    a { color: var(--primary-dark); text-decoration: none; }
-    html[data-theme="dark"] a { color: var(--primary); }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text); background: var(--bg); line-height: 1.65; transition: background .3s, color .3s; }
+    .container { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+    a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* ===== NAVBAR (Screenshot Style: Navy bar + Teal "Join Us" button) ===== */
-    header {
-      position: sticky; top: 0; z-index: 200;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-    }
-    .nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 24px; max-width: 1240px; margin: 0 auto; gap: 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 42px; height: 42px; border-radius: 50%; background: #fff;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--navy); font-weight: 900; font-size: .82rem;
-      border: 2px solid var(--primary); flex-shrink: 0;
-    }
-    .logo {
-      font-weight: 800; font-size: 1.35rem; color: var(--nav-text);
-      letter-spacing: .3px; white-space: nowrap;
-    }
-    nav ul {
-      display: flex; gap: 22px; list-style: none; flex-wrap: wrap; align-items: center;
-    }
-    nav a {
-      color: rgba(255,255,255,.9); font-size: .95rem; font-weight: 600;
-      transition: .2s;
-    }
-    nav a:hover, nav a.active { color: #38d9a9; text-decoration: none; }
-    .nav-join {
-      background: var(--primary); color: #fff !important;
-      padding: 9px 20px; border-radius: 999px; font-weight: 700;
-      box-shadow: 0 4px 14px var(--primary-glow);
-    }
-    .nav-join:hover { background: var(--primary-dark); text-decoration: none; }
-
+    /* NAV */
+    header { position: sticky; top: 0; z-index: 200; background: var(--nav-bg);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; max-width: 1150px; margin: 0 auto; gap: 16px; }
+    .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); white-space: nowrap; }
+    .logo span { color: var(--text); font-weight: 400; }
+    nav ul { display: flex; gap: 18px; list-style: none; flex-wrap: wrap; align-items: center; }
+    nav a { color: var(--text); font-size: .92rem; font-weight: 500; }
+    nav a:hover { color: var(--primary); text-decoration: none; }
+    nav a.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 2px; }
     .nav-tools { display: flex; align-items: center; gap: 8px; }
-
-    /* Palette switcher dots */
-    .palette-dots { display: flex; gap: 6px; margin-right: 6px; }
-    .p-dot {
-      width: 18px; height: 18px; border-radius: 50%; cursor: pointer;
-      border: 2px solid rgba(255,255,255,.7); transition: transform .2s;
-    }
-    .p-dot:hover, .p-dot.active { transform: scale(1.25); border-color: #fff; }
-    .p-navy { background: #0ea5a4; }
-    .p-forest { background: #10b981; }
-    .p-purple { background: #8b5cf6; }
-    .p-ocean { background: #0ea5e9; }
-
-    .icon-btn {
-      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
-      color: #fff; width: 38px; height: 38px; border-radius: 9px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
-    }
-    .icon-btn:hover { background: rgba(255,255,255,.22); }
+    .icon-btn { background: transparent; border: 1px solid var(--border); color: var(--text);
+      width: 38px; height: 38px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .icon-btn:hover { background: var(--bg-alt); }
     .hamburger { display: none; }
 
-    /* ===== PAGES ===== */
+    /* PAGES */
     .page { display: none; animation: fade .35s ease; }
     .page.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
 
-    /* ===== HERO (Matches Screenshot: Lab photo + Navy overlay) ===== */
-    .hero {
-      position: relative; overflow: hidden;
-      color: #fff; padding: 110px 20px 120px; text-align: center;
-      background:
-        linear-gradient(135deg, rgba(10,37,64,.93) 0%, rgba(10,37,64,.80) 55%, rgba(14,165,164,.72) 100%),
-        url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-    }
-    .hero h1 {
-      font-size: 2.9rem; max-width: 920px; margin: 0 auto 20px;
-      line-height: 1.22; font-weight: 800; text-shadow: 0 2px 14px rgba(0,0,0,.35);
-    }
-    .hero p {
-      font-size: 1.22rem; max-width: 760px; margin: 0 auto 34px;
-      opacity: .96; font-weight: 500;
-    }
-    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .btn-hero {
-      display: inline-block; padding: 15px 34px; border-radius: 999px;
-      font-weight: 800; font-size: 1.02rem; letter-spacing: .2px;
-      background: var(--primary); color: #fff !important;
-      box-shadow: 0 10px 26px var(--primary-glow); transition: .25s;
-    }
-    .btn-hero:hover { background: var(--primary-dark); transform: translateY(-2px); text-decoration: none; }
-
-    .btn {
-      display: inline-block; padding: 12px 26px; border-radius: 999px;
-      font-weight: 700; margin: 6px; transition: .2s; cursor: pointer;
-      border: 2px solid transparent; font-size: .95rem; font-family: var(--font-body);
-    }
+    /* HERO */
+    .hero { background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff; padding: 100px 20px; text-align: center; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.12), transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(20,184,166,.25), transparent 45%);
+      pointer-events: none; }
+    .hero > * { position: relative; z-index: 1; }
+    .hero h1 { font-size: 2.6rem; max-width: 850px; margin: 0 auto 18px; }
+    .hero p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 30px; opacity: .95; }
+    .btn { display: inline-block; padding: 12px 26px; border-radius: 8px;
+      font-weight: 600; margin: 6px; transition: .2s; cursor: pointer;
+      border: 2px solid transparent; font-size: .95rem; }
+    .btn-primary { background: #fff; color: var(--primary); }
+    .btn-primary:hover { background: #f0fdfa; text-decoration: none; }
+    .btn-outline { border-color: #fff; color: #fff; background: transparent; }
+    .btn-outline:hover { background: rgba(255,255,255,.12); text-decoration: none; }
+    .btn-sm { padding: 8px 16px; font-size: .85rem; }
     .btn-solid { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-solid:hover { background: var(--primary-dark); text-decoration: none; }
-    .btn-primary { background: #fff; color: var(--navy); }
-    .btn-primary:hover { background: #e6f7f7; text-decoration: none; }
-    .btn-outline { border-color: #fff; color: #fff; background: transparent; }
-    .btn-outline:hover { background: rgba(255,255,255,.15); text-decoration: none; }
 
-    /* ===== SECTIONS ===== */
-    section { padding: 76px 20px; }
+    /* SECTIONS */
+    section { padding: 70px 20px; }
     section.alt { background: var(--bg-alt); }
-    .section-title { text-align: center; font-size: 2rem; margin-bottom: 12px; color: var(--text); }
-    .section-sub { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 42px; font-size: 1.04rem; }
+    .section-title { text-align: center; font-size: 1.85rem; margin-bottom: 10px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 650px; margin: 0 auto 40px; }
 
-    /* ===== CARDS ===== */
-    .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 28px; transition: .25s;
-    }
-    .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--primary); }
-    .card h3 { margin-bottom: 10px; color: var(--text); font-size: 1.14rem; }
-    .card p { color: var(--muted); font-size: .97rem; }
-    .badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      font-size: .72rem; font-weight: 800; letter-spacing: .4px; text-transform: uppercase;
-      background: var(--badge-bg); color: var(--primary-dark); margin-bottom: 10px;
-    }
-    html[data-theme="dark"] .badge { color: #5eead4; }
+    /* CARDS */
+    .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 26px; transition: .25s; }
+    .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .card h3 { margin-bottom: 10px; color: var(--primary); font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .3px; text-transform: uppercase;
+      background: var(--code-bg); color: var(--primary); margin-bottom: 10px; }
 
-    /* ===== STATS ===== */
+    /* STATS */
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
-    .stat-num { font-size: 2.35rem; font-weight: 800; color: var(--primary); }
-    .stat-label { color: var(--muted); font-size: .94rem; font-weight: 600; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .stat-num { font-size: 2.3rem; font-weight: 800; color: var(--primary); }
+    .stat-label { color: var(--muted); font-size: .9rem; }
 
-    /* ===== FILTERS ===== */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 30px; }
-    .chip {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); cursor: pointer; font-size: .86rem; font-weight: 600;
-    }
+    /* FILTERS */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
+    .chip { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; font-size: .85rem; }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* ===== TEAM ===== */
+    /* TEAM */
     .member { text-align: center; }
-    .member-img {
-      width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px;
-      object-fit: cover; border: 3px solid var(--primary); background: var(--code-bg);
-    }
-    .role { color: var(--primary-dark); font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
-    html[data-theme="dark"] .role { color: var(--primary); }
+    .member-img { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 14px;
+      object-fit: cover; border: 3px solid var(--border); background: var(--code-bg); }
+    .role { color: var(--primary); font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
-    .tag { font-size: .74rem; padding: 3px 10px; border-radius: 6px; background: var(--code-bg); color: var(--muted); font-weight: 600; }
-    .profile-links { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
-    .profile-links a {
-      font-size: .78rem; padding: 5px 12px; border-radius: 8px;
-      border: 1px solid var(--border); color: var(--primary-dark); font-weight: 700;
-    }
-    html[data-theme="dark"] .profile-links a { color: var(--primary); }
-    .profile-links a:hover { background: var(--primary); color: #fff !important; text-decoration: none; }
+    .tag { font-size: .72rem; padding: 3px 9px; border-radius: 6px; background: var(--code-bg); color: var(--muted); }
+    .profile-links { display: flex; gap: 8px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
+    .profile-links a { font-size: .78rem; padding: 4px 10px; border-radius: 6px;
+      border: 1px solid var(--border); color: var(--primary); font-weight: 600; }
+    .profile-links a:hover { background: var(--primary); color: #fff; text-decoration: none; }
 
-    /* ===== PUBLICATION ===== */
-    .pub { border-left: 4px solid var(--primary); padding-left: 18px; }
-    .pub-meta { color: var(--muted); font-size: .87rem; }
-    .pub-actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .pub-actions a { font-size: .86rem; font-weight: 700; }
-    .bib-btn {
-      background: transparent; border: 1px solid var(--border); color: var(--muted);
-      padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: .78rem; font-weight: 600;
-    }
+    /* PUBLICATION */
+    .pub { border-left: 3px solid var(--primary); padding-left: 16px; }
+    .pub-meta { color: var(--muted); font-size: .85rem; }
+    .pub-actions { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pub-actions a { font-size: .85rem; font-weight: 600; }
+    .bib-btn { background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: .78rem; }
     .bib-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* ===== FORMS ===== */
+    /* FORMS */
     form { display: grid; gap: 14px; max-width: 640px; margin: 0 auto; }
-    input, textarea, select {
-      width: 100%; padding: 13px 15px; border-radius: 10px;
+    input, textarea, select { width: 100%; padding: 12px 14px; border-radius: 8px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      font-size: .96rem; font-family: var(--font-body);
-    }
+      font-size: .95rem; font-family: inherit; }
     input:focus, textarea:focus, select:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
-    textarea { min-height: 135px; resize: vertical; }
-    .form-msg { text-align: center; font-size: .92rem; margin-top: 8px; }
+    textarea { min-height: 130px; resize: vertical; }
+    .form-msg { text-align: center; font-size: .9rem; margin-top: 8px; }
 
-    /* ===== ACCORDION ===== */
+    /* ACCORDION */
     .acc { max-width: 800px; margin: 0 auto; }
-    .acc-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: var(--card); }
-    .acc-head {
-      padding: 16px 20px; cursor: pointer; font-weight: 700;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .acc-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; background: var(--card); }
+    .acc-head { padding: 16px 18px; cursor: pointer; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center; }
     .acc-head:hover { background: var(--bg-alt); }
-    .acc-body { display: none; padding: 0 20px 16px; color: var(--muted); font-size: .95rem; }
+    .acc-body { display: none; padding: 0 18px 16px; color: var(--muted); font-size: .92rem; }
     .acc-item.open .acc-body { display: block; }
     .acc-item.open .acc-head .plus { transform: rotate(45deg); }
-    .plus { transition: .2s; font-size: 1.25rem; color: var(--primary); }
+    .plus { transition: .2s; font-size: 1.2rem; color: var(--primary); }
 
-    /* ===== CTA ===== */
-    .cta {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: #fff; text-align: center; padding: 74px 20px;
-    }
-    .cta h2 { font-size: 2.05rem; margin-bottom: 12px; color: #fff; }
-    .cta p { max-width: 640px; margin: 0 auto 26px; opacity: .94; }
+    /* CTA */
+    .cta { background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff; text-align: center; padding: 70px 20px; }
+    .cta h2 { font-size: 2rem; margin-bottom: 12px; }
+    .cta p { max-width: 620px; margin: 0 auto 26px; opacity: .93; }
 
-    /* ===== FOOTER ===== */
-    footer { background: var(--navy-deep); color: #bcccdc; padding: 60px 20px 20px; }
-    .footer-grid { display: grid; gap: 36px; grid-template-columns: 2fr 1fr 1fr; max-width: 1180px; margin: 0 auto; }
-    footer h4 { color: #fff; margin-bottom: 14px; font-size: 1.02rem; font-weight: 700; }
-    footer p, footer a { color: #9fb3c8; font-size: .92rem; }
+    /* FOOTER */
+    footer { background: #0f172a; color: #cbd5e1; padding: 60px 20px 20px; }
+    .footer-grid { display: grid; gap: 36px; grid-template-columns: 2fr 1fr 1fr; max-width: 1150px; margin: 0 auto; }
+    footer h4 { color: #fff; margin-bottom: 14px; font-size: 1rem; }
+    footer p, footer a { color: #94a3b8; font-size: .9rem; }
     footer a:hover { color: #fff; }
     footer ul { list-style: none; }
     footer ul li { margin-bottom: 8px; }
-    .footer-bottom {
-      text-align: center; border-top: 1px solid rgba(255,255,255,.1);
-      margin-top: 40px; padding-top: 20px; font-size: .87rem; color: #7b98b3;
-    }
+    .footer-bottom { text-align: center; border-top: 1px solid #334155; margin-top: 40px; padding-top: 20px; font-size: .85rem; color: #64748b; }
 
-    /* ===== FLOATING BUTTON: RIGHT-MIDDLE (User Requested!) ===== */
-    #topBtn {
-      position: fixed;
-      right: 22px;
-      top: 50%;
-      transform: translateY(-50%) translateX(14px);
-      z-index: 998;
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      border: 2px solid var(--primary);
-      background: var(--navy);
-      color: #fff;
-      font-size: 1.25rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 24px var(--primary-glow);
-      opacity: 0; pointer-events: none;
-      transition: opacity .25s, transform .25s, background .2s;
-    }
-    #topBtn.show {
-      opacity: 1; pointer-events: auto;
-      transform: translateY(-50%) translateX(0);
-    }
-    #topBtn:hover {
-      background: var(--primary);
-      color: #fff;
-      transform: translateY(-50%) scale(1.08);
-    }
-
-    /* ===== TOAST ===== */
-    #toast {
-      position: fixed; bottom: 24px; right: 24px; z-index: 999;
-      background: var(--navy); color: #fff; padding: 12px 18px;
-      border-radius: 10px; font-size: .92rem; font-weight: 600;
-      box-shadow: var(--shadow);
-      opacity: 0; transform: translateY(10px); transition: .3s; pointer-events: none;
-    }
+    /* TOAST + TOP */
+    #toast { position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: var(--primary); color: #fff; padding: 12px 18px;
+      border-radius: 8px; font-size: .9rem; box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(10px); transition: .3s; pointer-events: none; }
     #toast.show { opacity: 1; transform: none; }
+    #topBtn { position: fixed; bottom: 24px; left: 24px; z-index: 998;
+      display: none; border: 1px solid var(--border); background: var(--card); color: var(--text);
+      width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; }
+    #topBtn.show { display: inline-flex; align-items: center; justify-content: center; }
 
-    @media (max-width: 820px) {
+    @media (max-width: 780px) {
       .footer-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2rem; }
-      .section-title { font-size: 1.6rem; }
+      .hero h1 { font-size: 1.85rem; }
       .hamburger { display: inline-flex; }
-      .palette-dots { display: none; }
-      nav ul {
-        display: none; position: absolute; top: 66px; left: 0; right: 0;
-        flex-direction: column; background: var(--navy-deep);
-        border-bottom: 2px solid var(--primary);
-        padding: 16px 24px; gap: 14px;
-      }
+      nav ul { display: none; position: absolute; top: 62px; left: 0; right: 0;
+        flex-direction: column; background: var(--card); border-bottom: 1px solid var(--border);
+        padding: 12px 20px; gap: 12px; }
       nav ul.open { display: flex; }
-      #topBtn { right: 14px; width: 44px; height: 44px; }
     }
   </style>
 </head>
@@ -384,7 +195,7 @@
      ========================================================= -->
 <script>
 const LAB_DATA = {
-  labName: "MMR LAB",
+  labName: "MMR Lab",
   labFullName: "Molecular & Microbiology Research Laboratory",
   tagline: "Advancing molecular discoveries, microbial research and biomedical innovation for global health challenges.",
   department: "Department of Microbiology",
@@ -393,6 +204,7 @@ const LAB_DATA = {
   email: "mmrlab@example.com",
   phone: "+880 1XXX-XXXXXX",
 
+  // Stats
   stats: [
     { num: 25, label: "Publications" },
     { num: 10, label: "Research Projects" },
@@ -400,6 +212,7 @@ const LAB_DATA = {
     { num: 5,  label: "Collaborations" }
   ],
 
+  // Team members (change photo to "images/filename.jpg" after uploading a photo!)
   team: [
     {
       name: "Dr. Sakib Ahmed",
@@ -407,7 +220,7 @@ const LAB_DATA = {
       type: "pi",
       degree: "PhD in Molecular Biology",
       bio: "Leads research vision, grants, and collaborations in antimicrobial discovery.",
-      photo: "",
+      photo: "", // leave empty for auto avatar, or put "images/pi.jpg"
       tags: ["Molecular Biology", "AMR"],
       scholar: "https://scholar.google.com/",
       orcid: "https://orcid.org/",
@@ -451,6 +264,7 @@ const LAB_DATA = {
     }
   ],
 
+  // Grants
   grants: [
     {
       title: "Antimicrobial Resistance Surveillance Network",
@@ -475,6 +289,7 @@ const LAB_DATA = {
     }
   ],
 
+  // Publications
   publications: [
     {
       year: "2025",
@@ -510,10 +325,7 @@ const LAB_DATA = {
 <!-- ===================== NAV ===================== -->
 <header>
   <div class="nav">
-    <div class="brand">
-      <div class="brand-logo">MMR</div>
-      <div class="logo" id="navLogo">MMR LAB</div>
-    </div>
+    <div class="logo" id="navLogo">MMR <span>Lab</span></div>
     <nav>
       <ul id="navList">
         <li><a href="#home" data-nav="home">Home</a></li>
@@ -521,20 +333,13 @@ const LAB_DATA = {
         <li><a href="#team" data-nav="team">Team</a></li>
         <li><a href="#publications" data-nav="publications">Publications</a></li>
         <li><a href="#projects" data-nav="projects">Projects</a></li>
-        <li><a href="#join" data-nav="join">News</a></li>
-        <li><a href="#join" class="nav-join" data-link="join">Join Us</a></li>
+        <li><a href="#join" data-nav="join">Join Us</a></li>
         <li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-tools">
-      <div class="palette-dots" title="Change theme color">
-        <span class="p-dot p-navy active" data-palette="navy" title="Navy + Teal"></span>
-        <span class="p-dot p-forest" data-palette="forest" title="Scientific Green"></span>
-        <span class="p-dot p-purple" data-palette="purple" title="Royal Purple"></span>
-        <span class="p-dot p-ocean" data-palette="ocean" title="Ocean Blue"></span>
-      </div>
       <button class="icon-btn" id="themeToggle" title="Toggle dark mode">🌙</button>
-      <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <button class="icon-btn hamburger" id="hamburger">☰</button>
     </div>
   </div>
 </header>
@@ -546,10 +351,8 @@ const LAB_DATA = {
   <section class="hero">
     <h1 id="heroTitle"></h1>
     <p id="heroTag"></p>
-    <div class="hero-btns">
-      <a href="#research" class="btn-hero" data-link="research">Explore Research</a>
-      <a href="#team" class="btn-hero" data-link="team">Meet Our Team</a>
-    </div>
+    <a href="#research" class="btn btn-primary" data-link="research">Explore Research</a>
+    <a href="#team" class="btn btn-outline" data-link="team">Meet Our Team</a>
   </section>
 
   <section class="alt">
@@ -574,9 +377,9 @@ const LAB_DATA = {
 
   <section class="cta">
     <h2>Advancing Discoveries For A Healthier Future</h2>
-    <p id="ctaDesc"></p>
-    <a href="#research" class="btn-hero" data-link="research">Explore Research</a>
-    <a href="#join" class="btn-outline btn" style="padding:14px 30px;" data-link="join">Join Our Lab</a>
+    <p>MMR Lab is dedicated to innovative research in molecular biology, microbiology, and biomedical sciences.</p>
+    <a href="#research" class="btn btn-primary" data-link="research">Explore Research</a>
+    <a href="#join" class="btn btn-outline" data-link="join">Join Our Lab</a>
   </section>
 </div>
 
@@ -587,4 +390,203 @@ const LAB_DATA = {
       <h2 class="section-title">Our Research Areas</h2>
       <p class="section-sub">Multidisciplinary science focused on molecular biology, microbiology, and antimicrobial discovery.</p>
       <div class="grid">
-        <div class="card"><h3>Molecular Biology</h3><p>
+        <div class="card"><h3>Molecular Biology</h3><p>Gene expression, protein function, and molecular mechanisms of disease.</p></div>
+        <div class="card"><h3>Microbiology</h3><p>Microbial diversity, pathogenesis, and host–microbe interactions.</p></div>
+        <div class="card"><h3>Antimicrobial Discovery</h3><p>Novel therapeutics to combat antimicrobial resistance (AMR).</p></div>
+        <div class="card"><h3>Biomedical Research</h3><p>Translational science connecting lab discoveries to public health.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Selected Grants</h2>
+      <p class="section-sub">Funding that supports our research mission.</p>
+      <div class="grid" id="grantsGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- TEAM -->
+<div class="page" id="team">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Our Team</h2>
+      <p class="section-sub">Meet the researchers driving MMR Lab forward.</p>
+      <div class="filter-bar" id="teamFilters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="pi">Principal Investigator</button>
+        <button class="chip" data-filter="postdoc">Postdoctoral</button>
+        <button class="chip" data-filter="student">Graduate Students</button>
+        <button class="chip" data-filter="collab">Collaborators</button>
+      </div>
+      <div class="grid" id="teamGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- PUBLICATIONS -->
+<div class="page" id="publications">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Latest Publications</h2>
+      <p class="section-sub">Selected peer-reviewed outputs from our lab.</p>
+      <div class="filter-bar" id="pubFilters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="2025">2025</button>
+        <button class="chip" data-filter="2024">2024</button>
+        <button class="chip" data-filter="review">Reviews</button>
+      </div>
+      <div class="grid" id="pubGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- PROJECTS -->
+<div class="page" id="projects">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Research Projects</h2>
+      <p class="section-sub">Ongoing and completed research initiatives.</p>
+      <div class="grid">
+        <div class="card"><span class="badge">Active</span><h3>Antimicrobial Resistance Surveillance</h3><p>Tracking resistance patterns in clinical isolates to inform treatment guidelines.</p></div>
+        <div class="card"><span class="badge">Active</span><h3>Novel Antimicrobial Screening</h3><p>Identifying candidate compounds from natural and synthetic sources.</p></div>
+        <div class="card"><span class="badge">Completed</span><h3>Microbiome &amp; Disease Biomarkers</h3><p>Discovering microbial signatures associated with disease states.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- JOIN -->
+<div class="page" id="join">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Join Our Lab</h2>
+      <p class="section-sub">We welcome motivated students and researchers who share our curiosity.</p>
+      <div class="grid">
+        <div class="card"><h3>Graduate Students</h3><p>Opportunities for MSc and PhD candidates in molecular and microbiology research.</p></div>
+        <div class="card"><h3>Postdoctoral Fellows</h3><p>Funded and fellowship-based positions in our core research areas.</p></div>
+        <div class="card"><h3>Undergraduates</h3><p>Hands-on summer and semester research internships.</p></div>
+      </div>
+      <h3 style="text-align:center;margin-top:50px;">Frequently Asked Questions</h3>
+      <div class="acc" style="margin-top:20px;">
+        <div class="acc-item">
+          <div class="acc-head">What are the eligibility requirements? <span class="plus">+</span></div>
+          <div class="acc-body">Background in biology, microbiology, biochemistry, or related fields. Strong motivation and willingness to learn.</div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head">How do I apply? <span class="plus">+</span></div>
+          <div class="acc-body">Send your CV and a brief statement of interest through the contact page.</div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head">Are funded positions available? <span class="plus">+</span></div>
+          <div class="acc-body">Funded and fellowship-based positions vary by project. Contact us for current openings.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="contact">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">Reach out for collaborations, questions, or joining our lab.</p>
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your name" required />
+        <input type="email" name="email" placeholder="Your email" required />
+        <select name="subject" required>
+          <option value="">Select a subject</option>
+          <option>Collaboration</option>
+          <option>Join the lab</option>
+          <option>General inquiry</option>
+        </select>
+        <textarea name="message" placeholder="Your message" required></textarea>
+        <button type="submit" class="btn btn-solid">Send Message</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+      <div class="grid" style="margin-top:40px;" id="contactGrid"></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 id="footerLabName"></h4>
+      <p id="footerDesc"></p>
+    </div>
+    <div>
+      <h4>Useful Links</h4>
+      <ul>
+        <li><a href="#home" data-link="home">Home</a></li>
+        <li><a href="#team" data-link="team">Team</a></li>
+        <li><a href="#publications" data-link="publications">Publications</a></li>
+        <li><a href="#projects" data-link="projects">Projects</a></li>
+        <li><a href="#join" data-link="join">Join Us</a></li>
+        <li><a href="#contact" data-link="contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul id="footerContact"></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 <span id="yearSpan"></span> | All Rights Reserved</div>
+</footer>
+
+<button id="topBtn">↑</button>
+<div id="toast"></div>
+
+<script>
+/* ===== 1. POPULATE SITE FROM LAB_DATA ===== */
+function renderSite(d) {
+  document.title = d.labName + " — " + d.labFullName;
+  document.getElementById('navLogo').innerHTML = d.labName.replace(' ', ' <span>') + '</span>';
+  document.getElementById('heroTitle').textContent = d.labFullName;
+  document.getElementById('heroTag').textContent = d.tagline;
+  document.getElementById('aboutLabName').textContent = d.labName;
+  document.getElementById('aboutDesc').textContent = d.labName + " is a multidisciplinary research laboratory focused on molecular biology, microbiology, biomedical research and antimicrobial discovery.";
+
+  // Stats
+  document.getElementById('statsGrid').innerHTML = d.stats.map(s =>
+    `<div class="stat"><div class="stat-num" data-count="${s.num}">0</div><div class="stat-label">${s.label}</div></div>`
+  ).join('');
+
+  // Grants
+  document.getElementById('grantsGrid').innerHTML = d.grants.map(g => `
+    <div class="card">
+      <span class="badge">${g.period}</span>
+      <h3>${g.title}</h3>
+      <p><strong>Funder:</strong> ${g.funder}</p>
+      <p><strong>Role:</strong> ${g.role}</p>
+      <p><strong>Award:</strong> ${g.award}</p>
+    </div>`).join('');
+
+  // Team
+  document.getElementById('teamGrid').innerHTML = d.team.map(m => {
+    const initials = m.name.replace(/Dr\.?\s*/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    const img = m.photo
+      ? `<img class="member-img" src="${m.photo}" alt="${m.name}" />`
+      : `<div class="member-img" style="display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,#0f766e,#14b8a6);">${initials}</div>`;
+    const links = [];
+    if (m.scholar) links.push(`<a href="${m.scholar}" target="_blank" rel="noopener">Scholar</a>`);
+    if (m.orcid) links.push(`<a href="${m.orcid}" target="_blank" rel="noopener">ORCID</a>`);
+    if (m.rg) links.push(`<a href="${m.rg}" target="_blank" rel="noopener">ResearchGate</a>`);
+    return `
+    <div class="card member" data-role="${m.type}">
+      ${img}
+      <h3>${m.name}</h3>
+      <div class="role">${m.role} · ${m.degree}</div>
+      <p>${m.bio}</p>
+      <div class="tag-list">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="profile-links">${links.join('')}</div>
+    </div>`;
+  }).join('');
+
+  // Publications
+  document.getElementById('pubGrid').innerHTML = d.publications.map(p => `
+    <div
