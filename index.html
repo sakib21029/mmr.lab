@@ -204,6 +204,24 @@
       opacity: 0; pointer-events: none; transition: .25s; }
     #topBtn.show { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
 
+    /* Share link box */
+    .share-box {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; margin-top: 12px;
+    }
+    .share-box input {
+      flex: 1; min-width: 200px; padding: 8px 10px; font-size: .82rem;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text);
+    }
+    .share-box button {
+      background: var(--primary); color: #fff; border: none;
+      padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer;
+      font-size: .82rem;
+    }
+    .share-box button:hover { background: var(--primary-dark); }
+
     @media (max-width: 900px) {
       .footer-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: 2.1rem; }
@@ -260,30 +278,41 @@ const LAB_DATA = {
     { num: 5,  label: "Collaborations" }
   ],
 
+  /* Each team member needs a unique "id" for their shareable profile link!
+     Example link: https://sakib21029.github.io/mmr.lab/#profile-rahman */
   team: [
     {
-      name: "Dr. Sakib Ahmed", type: "pi", role: "Principal Investigator",
-      degree: "PhD in Molecular Biology",
+      id: "sakib", name: "Dr. Sakib Ahmed", type: "pi",
+      role: "Principal Investigator", degree: "PhD in Molecular Biology",
       bio: "Leads research vision, grants, and collaborations.",
       longBio: "Over 10 years of experience in molecular microbiology and AMR surveillance.",
       email: "sakib@example.com", tags: ["Molecular Biology", "AMR"],
-      scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: "https://www.researchgate.net/"
+      scholar: "https://scholar.google.com/",
+      orcid: "https://orcid.org/",
+      rg: "https://www.researchgate.net/",
+      linkedin: "https://www.linkedin.com/"
     },
     {
-      name: "Dr. A. Rahman", type: "postdoc", role: "Postdoctoral Researcher",
-      degree: "PhD in Microbiology",
+      id: "rahman", name: "Dr. A. Rahman", type: "postdoc",
+      role: "Postdoctoral Researcher", degree: "PhD in Microbiology",
       bio: "Focused on microbial pathogenesis and host immune response.",
       longBio: "Investigates host-pathogen interactions using clinical isolates.",
       email: "rahman@example.com", tags: ["Microbiology", "Assays"],
-      scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: ""
+      scholar: "https://scholar.google.com/",
+      orcid: "https://orcid.org/",
+      rg: "",
+      linkedin: "https://www.linkedin.com/"
     },
     {
-      name: "Dr. S. Chowdhury", type: "collab", role: "Collaborator",
-      degree: "Partner Institution",
+      id: "chowdhury", name: "Dr. S. Chowdhury", type: "collab",
+      role: "Collaborator", degree: "Partner Institution",
       bio: "Joint research on global health and AMR surveillance.",
       longBio: "Coordinates multi-center surveillance networks.",
       email: "chowdhury@example.com", tags: ["Global Health"],
-      scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: ""
+      scholar: "https://scholar.google.com/",
+      orcid: "https://orcid.org/",
+      rg: "",
+      linkedin: "https://www.linkedin.com/"
     }
   ],
 
@@ -381,7 +410,6 @@ const LAB_DATA = {
       </div>
     </section>
 
-    <!-- FEATURED PAPERS -->
     <section class="alt">
       <div class="container">
         <h2 class="section-title">Featured Research Papers</h2>
@@ -394,7 +422,6 @@ const LAB_DATA = {
       </div>
     </section>
 
-    <!-- PI -->
     <section>
       <div class="container">
         <h2 class="section-title">Principal Investigator</h2>
@@ -403,7 +430,6 @@ const LAB_DATA = {
       </div>
     </section>
 
-    <!-- RESEARCH AREAS -->
     <section class="alt">
       <div class="container">
         <h2 class="section-title">Our Research Areas</h2>
@@ -416,7 +442,6 @@ const LAB_DATA = {
       </div>
     </section>
 
-    <!-- NEWS -->
     <section>
       <div class="container">
         <h2 class="section-title">Latest News &amp; Updates</h2>
@@ -424,7 +449,6 @@ const LAB_DATA = {
       </div>
     </section>
 
-    <!-- IMPACT -->
     <section class="alt">
       <div class="container">
         <h2 class="section-title">Research Impact</h2>
@@ -432,7 +456,6 @@ const LAB_DATA = {
       </div>
     </section>
 
-    <!-- CTA -->
     <section class="cta">
       <h2>Advancing Discoveries For A Healthier Future</h2>
       <p>MMR Lab is dedicated to innovative research in molecular biology, microbiology, and biomedical sciences.</p>
@@ -466,7 +489,7 @@ const LAB_DATA = {
     <section>
       <div class="container">
         <h2 class="section-title">Our Team</h2>
-        <p class="section-sub">Click any card to view full profile.</p>
+        <p class="section-sub">Click any card to view the full profile and personal share link.</p>
         <div class="filter-bar" id="teamFilters">
           <button class="chip active" data-filter="all">All</button>
           <button class="chip" data-filter="pi">PI</button>
@@ -636,7 +659,8 @@ document.getElementById('teamGrid').innerHTML = D.team.map((m,i) => {
   if (m.scholar) links.push(`<a href="${m.scholar}" target="_blank">Scholar</a>`);
   if (m.orcid) links.push(`<a href="${m.orcid}" target="_blank">ORCID</a>`);
   if (m.rg) links.push(`<a href="${m.rg}" target="_blank">ResearchGate</a>`);
-  return `<div class="card member" data-role="${m.type}" onclick="openProfile(${i})">
+  if (m.linkedin) links.push(`<a href="${m.linkedin}" target="_blank">LinkedIn</a>`);
+  return `<div class="card member" data-role="${m.type}" onclick="openProfile('${m.id}')">
     <div class="member-img" style="margin:0 auto 14px;">${initials}</div>
     <h3>${m.name}</h3>
     <div class="role">${m.role} · ${m.degree}</div>
@@ -663,7 +687,7 @@ document.getElementById('storiesGrid').innerHTML = D.stories.map(s =>
   `<div class="card" style="border-left:5px solid var(--primary);"><span class="badge">Success Story</span><h3>${s.title}</h3><p style="font-style:italic;">"${s.text}"</p><p><strong>— ${s.name}</strong></p></div>`
 ).join('');
 
-/* FEATURED PUBS (HOME) */
+/* FEATURED PUBS */
 document.getElementById('homePubs').innerHTML = D.publications.map(p =>
   `<div class="card pub">
     <span class="badge">${p.year} · ${p.type}</span>
@@ -709,10 +733,11 @@ document.getElementById('contactGrid').innerHTML = `
 document.getElementById('footerContact').innerHTML = `
   <li>${D.location}</li><li><a href="mailto:${D.email}">${D.email}</a></li><li>${D.phone}</li>`;
 
-/* ROUTER, MODAL, LIGHTBOX, FILTER, COUNTER, FORMS, TOPBTN */
+/* ROUTER */
 const pages = document.querySelectorAll('.page');
 const navLinks = document.querySelectorAll('[data-nav]');
 const navList = document.getElementById('navList');
+
 function showPage(id) {
   if (!document.getElementById(id)) id = 'home';
   pages.forEach(p => p.classList.toggle('active', p.id === id));
@@ -721,16 +746,34 @@ function showPage(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
   location.hash = id;
 }
+
 document.querySelectorAll('[data-nav], [data-link]').forEach(el => {
   el.addEventListener('click', e => {
     const id = el.dataset.nav || el.dataset.link;
     e.preventDefault(); showPage(id);
   });
 });
-window.addEventListener('hashchange', () => showPage(location.hash.replace('#','') || 'home'));
-window.addEventListener('load', () => showPage(location.hash.replace('#','') || 'home'));
+
+/* DEEP LINK HANDLER: #profile-<id> opens the modal directly */
+function handleHash() {
+  const h = location.hash.replace('#','');
+  if (h.startsWith('profile-')) {
+    const id = h.replace('profile-','');
+    const member = D.team.find(m => m.id === id);
+    if (member) {
+      showPage('team');
+      openProfile(id);
+      return;
+    }
+  }
+  showPage(h || 'home');
+}
+window.addEventListener('hashchange', handleHash);
+window.addEventListener('load', handleHash);
+
 document.getElementById('hamburger').addEventListener('click', () => navList.classList.toggle('open'));
 
+/* NIGHT MODE */
 const root = document.documentElement;
 const themeBtn = document.getElementById('themeToggle');
 const saved = localStorage.getItem('mmr-theme');
@@ -744,20 +787,63 @@ themeBtn.addEventListener('click', () => {
   themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
 });
 
-function openProfile(i) {
-  const m = D.team[i];
+/* OPEN PROFILE MODAL with LinkedIn + shareable link */
+function openProfile(id) {
+  const m = D.team.find(x => x.id === id);
+  if (!m) return;
+  const initials = m.name.replace(/Dr\.?\s*/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const links = [];
+  if (m.scholar) links.push(`<a href="${m.scholar}" target="_blank">Google Scholar ↗</a>`);
+  if (m.orcid) links.push(`<a href="${m.orcid}" target="_blank">ORCID ↗</a>`);
+  if (m.rg) links.push(`<a href="${m.rg}" target="_blank">ResearchGate ↗</a>`);
+  if (m.linkedin) links.push(`<a href="${m.linkedin}" target="_blank">LinkedIn ↗</a>`);
+  if (m.email) links.push(`<a href="mailto:${m.email}">Email ↗</a>`);
+
+  const shareUrl = location.origin + location.pathname + '#profile-' + m.id;
+
   document.getElementById('modalContent').innerHTML = `
     <div style="text-align:center;">
-      <div class="member-img" style="margin:0 auto 12px;">${m.name.replace(/Dr\.?\s*/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}</div>
-      <h3>${m.name}</h3><div class="role">${m.role} · ${m.degree}</div>
+      <div class="member-img" style="margin:0 auto 12px;">${initials}</div>
+      <h3>${m.name}</h3>
+      <div class="role">${m.role} · ${m.degree}</div>
+      <div class="tag-list">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
     </div>
     <div class="modal-section"><h4>Biography</h4><p>${m.longBio}</p></div>
-    <div class="modal-section"><h4>Research Interests</h4><p>${m.tags.join(', ')}</p></div>`;
+    <div class="modal-section"><h4>Research Interests</h4><p>${m.tags.join(', ')}</p></div>
+    <div class="modal-section"><h4>Verification &amp; Social Profiles</h4>
+      <div class="profile-links" style="justify-content:flex-start;">${links.join('')}</div>
+    </div>
+    <div class="modal-section">
+      <h4>Share This Profile</h4>
+      <div class="share-box">
+        <input type="text" id="shareLinkInput" value="${shareUrl}" readonly onclick="this.select()">
+        <button onclick="copyShareLink()">Copy Link</button>
+      </div>
+    </div>`;
   document.getElementById('profileModal').classList.add('open');
+  location.hash = 'profile-' + m.id;
 }
-function closeModal() { document.getElementById('profileModal').classList.remove('open'); }
+
+function copyShareLink() {
+  const inp = document.getElementById('shareLinkInput');
+  inp.select();
+  navigator.clipboard.writeText(inp.value).then(() => {
+    const btn = event.target;
+    const old = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = old, 1800);
+  });
+}
+
+function closeModal() {
+  document.getElementById('profileModal').classList.remove('open');
+  if (location.hash.startsWith('#profile-')) {
+    history.replaceState(null, '', '#team');
+  }
+}
 document.getElementById('profileModal').addEventListener('click', e => { if (e.target.id==='profileModal') closeModal(); });
 
+/* LIGHTBOX */
 function openLightbox(i) {
   document.getElementById('lightboxImg').src = D.gallery[i].img;
   document.getElementById('lightboxCap').textContent = D.gallery[i].cap;
@@ -766,6 +852,7 @@ function openLightbox(i) {
 function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
 document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id==='lightbox') closeLightbox(); });
 
+/* FILTERS */
 function setupFilter(cId, gId, attr) {
   const c = document.getElementById(cId); if (!c) return;
   const g = document.getElementById(gId);
@@ -780,6 +867,7 @@ function setupFilter(cId, gId, attr) {
 }
 setupFilter('teamFilters', 'teamGrid', 'role');
 
+/* COUNTERS */
 const counters = document.querySelectorAll('[data-count]');
 const io = new IntersectionObserver(entries => entries.forEach(e => {
   if (!e.isIntersecting) return;
@@ -790,12 +878,19 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
 }), { threshold: .4 });
 counters.forEach(c => io.observe(c));
 
+/* ACCORDION */
 document.querySelectorAll('.acc-head').forEach(h => h.addEventListener('click', () => h.parentElement.classList.toggle('open')));
+
+/* SCROLL PUBS */
 function scrollPubs(dir) { const el=document.getElementById('homePubs'); if(el) el.scrollBy({left: dir*340, behavior:'smooth'}); }
+
+/* BIBTEX COPY */
 function copyBib(doi, btn) {
   const txt = `@article{${doi.replace(/[^a-zA-Z0-9]/g,'')},\n  doi = {${doi}}\n}`;
   navigator.clipboard.writeText(txt).then(() => { const o=btn.textContent; btn.textContent='Copied ✓'; setTimeout(()=>btn.textContent=o,1800); });
 }
+
+/* FORMSPREE FORMS */
 function setupForm(fId, mId) {
   const f = document.getElementById(fId); if (!f) return;
   f.addEventListener('submit', async e => {
@@ -810,6 +905,7 @@ function setupForm(fId, mId) {
 }
 setupForm('applyForm','applyMsg'); setupForm('contactForm','contactMsg');
 
+/* TOP BUTTON */
 const topBtn = document.getElementById('topBtn');
 window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 240));
 topBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
