@@ -8,227 +8,368 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     :root {
-      --navy: #0a2540; --navy-deep: #06182c;
-      --primary: #0ea5a4; --primary-dark: #0b8483;
+      --navy: #0a2540;
+      --navy-deep: #06182c;
+      --primary: #0ea5a4;
+      --primary-dark: #0b8483;
       --primary-glow: rgba(14,165,164,.28);
-      --bg: #f7fafc; --bg-alt: #eef4f8; --card: #ffffff;
-      --text: #102a43; --muted: #486581; --border: #d9e2ec;
+      --bg: #f7fafc;
+      --bg-alt: #eef4f8;
+      --card: #ffffff;
+      --text: #102a43;
+      --muted: #3e5c76;
+      --border: #d9e2ec;
       --shadow: 0 12px 32px rgba(10,37,64,.10);
-      --badge-bg: #e0f2f1; --nav-bg: rgba(10,37,64,.97);
+      --badge-bg: #e0f2f1;
+      --nav-bg: rgba(10,37,64,.98);
       --code-bg: #e6f4f4;
     }
+
+    /* DARK / NIGHT MODE */
     html[data-theme="dark"] {
-      --bg: #07131f; --bg-alt: #0c1f33; --card: #10263d;
-      --text: #e6f0f8; --muted: #9fb3c8; --border: #1c3a57;
-      --shadow: 0 12px 32px rgba(0,0,0,.55);
-      --badge-bg: #143a52; --code-bg: #14344c;
+      --bg: #06111c;
+      --bg-alt: #0b1d2e;
+      --card: #0f263a;
+      --text: #eef6fc;
+      --muted: #a9c1d6;
+      --border: #1e3f5c;
+      --shadow: 0 12px 32px rgba(0,0,0,.65);
+      --badge-bg: #133b52;
+      --code-bg: #13344b;
+      --primary: #2dd4bf;
+      --primary-dark: #14b8a6;
     }
+
     html { scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16.5px;
-      color: var(--text); background: var(--bg); line-height: 1.7; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
-    a { color: var(--primary-dark); text-decoration: none; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 18px; /* Bigger, easy-to-read base font */
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+      transition: background .3s, color .3s;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    a { color: var(--primary-dark); text-decoration: none; font-weight: 600; }
     html[data-theme="dark"] a { color: var(--primary); }
     a:hover { text-decoration: underline; }
 
-    /* NAV */
-    header { position: sticky; top: 0; z-index: 200; background: var(--nav-bg);
-      border-bottom: 1px solid rgba(255,255,255,.08); }
-    .nav { display: flex; justify-content: space-between; align-items: center;
-      padding: 13px 24px; max-width: 1260px; margin: 0 auto; gap: 14px; }
-    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
-    .brand-logo { width: 42px; height: 42px; border-radius: 50%; background: #fff;
+    /* ===== NAVBAR ===== */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--nav-bg);
+      border-bottom: 2px solid rgba(255,255,255,.08);
+    }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 24px; max-width: 1280px; margin: 0 auto; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .brand-logo {
+      width: 46px; height: 46px; border-radius: 50%; background: #fff;
       display: flex; align-items: center; justify-content: center;
-      color: var(--navy); font-weight: 900; font-size: .8rem;
-      border: 2px solid var(--primary); }
-    .logo { font-weight: 800; font-size: 1.3rem; color: #fff; }
-    nav ul { display: flex; gap: 16px; list-style: none; flex-wrap: wrap; align-items: center; }
-    nav a { color: rgba(255,255,255,.9); font-size: .92rem; font-weight: 600; }
-    nav a:hover, nav a.active { color: #38d9a9; text-decoration: none; }
-    .nav-join { background: var(--primary); color: #fff !important;
-      padding: 9px 20px; border-radius: 999px; font-weight: 700;
-      box-shadow: 0 4px 14px var(--primary-glow); }
+      color: var(--navy); font-weight: 900; font-size: .9rem;
+      border: 3px solid var(--primary); flex-shrink: 0;
+    }
+    .logo { font-weight: 800; font-size: 1.5rem; color: #fff; letter-spacing: .4px; }
+
+    nav ul {
+      display: flex; gap: 20px; list-style: none; flex-wrap: wrap; align-items: center;
+    }
+    nav a {
+      color: #f0f7ff; font-size: 1.06rem; /* Larger nav font */
+      font-weight: 700; padding: 6px 2px;
+    }
+    nav a:hover, nav a.active {
+      color: #5eead4; text-decoration: none;
+      border-bottom: 2px solid #5eead4;
+    }
+    .nav-join {
+      background: var(--primary); color: #fff !important;
+      padding: 10px 24px; border-radius: 999px; font-weight: 800;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      border-bottom: none !important;
+    }
     .nav-join:hover { background: var(--primary-dark); text-decoration: none; }
-    .nav-tools { display: flex; align-items: center; gap: 8px; }
-    .icon-btn { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
-      color: #fff; width: 38px; height: 38px; border-radius: 9px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; }
+
+    .nav-tools { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+      color: #fff; width: 44px; height: 44px; border-radius: 10px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem;
+      transition: .2s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.3); }
     .hamburger { display: none; }
 
-    /* PAGES */
+    /* ===== PAGES ===== */
     .page { display: none; animation: fade .35s ease; }
     .page.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
 
-    /* HERO */
-    .hero { position: relative; overflow: hidden; color: #fff;
-      padding: 105px 20px 115px; text-align: center;
+    /* ===== HERO ===== */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      padding: 115px 20px 125px; text-align: center;
       background: linear-gradient(135deg, rgba(10,37,64,.94) 0%, rgba(10,37,64,.80) 52%, rgba(14,165,164,.74) 100%),
-        url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; }
-    .hero h1 { font-size: 2.85rem; max-width: 920px; margin: 0 auto 20px; line-height: 1.22; }
-    .hero p { font-size: 1.2rem; max-width: 760px; margin: 0 auto 34px; }
-    .hero-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .btn-hero { display: inline-block; padding: 14px 32px; border-radius: 999px;
-      font-weight: 800; font-size: 1rem; background: var(--primary); color: #fff !important;
-      box-shadow: 0 10px 26px var(--primary-glow); }
+        url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero h1 { font-size: 3.1rem; max-width: 960px; margin: 0 auto 22px; line-height: 1.2; }
+    .hero p { font-size: 1.3rem; max-width: 800px; margin: 0 auto 38px; }
+    .hero-btns { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+    .btn-hero {
+      display: inline-block; padding: 15px 34px; border-radius: 999px;
+      font-weight: 800; font-size: 1.08rem; background: var(--primary); color: #fff !important;
+      box-shadow: 0 10px 26px var(--primary-glow); transition: .2s;
+    }
     .btn-hero:hover { background: var(--primary-dark); transform: translateY(-2px); text-decoration: none; }
-    .btn { display: inline-block; padding: 11px 24px; border-radius: 999px;
-      font-weight: 700; margin: 5px; cursor: pointer; border: 2px solid transparent; font-size: .93rem; }
+
+    .btn {
+      display: inline-block; padding: 12px 26px; border-radius: 999px;
+      font-weight: 700; margin: 5px; cursor: pointer; border: 2px solid transparent;
+      font-size: 1rem; font-family: inherit;
+    }
     .btn-solid { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-solid:hover { background: var(--primary-dark); text-decoration: none; }
 
-    /* SECTIONS */
-    section { padding: 70px 20px; }
+    /* ===== SECTIONS ===== */
+    section { padding: 78px 20px; }
     section.alt { background: var(--bg-alt); }
-    .section-title { text-align: center; font-size: 2rem; margin-bottom: 12px; }
-    .section-sub { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 40px; }
+    .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 14px; color: var(--text); }
+    .section-sub { text-align: center; color: var(--muted); max-width: 740px; margin: 0 auto 44px; font-size: 1.1rem; }
 
-    /* CARDS & GRID */
-    .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 26px; transition: .25s; }
-    .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--primary); }
-    .card h3 { margin-bottom: 10px; font-size: 1.12rem; }
-    .card p { color: var(--muted); font-size: .96rem; }
-    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px;
-      font-size: .72rem; font-weight: 800; text-transform: uppercase;
-      background: var(--badge-bg); color: var(--primary-dark); margin-bottom: 10px; }
+    /* ===== CARDS & GRID ===== */
+    .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; transition: .25s;
+    }
+    .card:hover { box-shadow: var(--shadow); transform: translateY(-4px); border-color: var(--primary); }
+    .card h3 { margin-bottom: 12px; font-size: 1.25rem; color: var(--text); }
+    .card p { color: var(--muted); font-size: 1.02rem; }
+    .badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      font-size: .78rem; font-weight: 800; text-transform: uppercase;
+      background: var(--badge-bg); color: var(--primary-dark); margin-bottom: 12px;
+    }
+    html[data-theme="dark"] .badge { color: #5eead4; }
 
-    /* PI CARD */
-    .pi-card { display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
+    /* ===== PI CARD ===== */
+    .pi-card {
+      display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
       background: var(--card); border: 1px solid var(--border);
-      border-left: 5px solid var(--primary); border-radius: 16px;
-      padding: 30px; max-width: 860px; margin: 0 auto; box-shadow: var(--shadow); }
-    .member-img { width: 96px; height: 96px; border-radius: 50%;
+      border-left: 6px solid var(--primary); border-radius: 18px;
+      padding: 34px; max-width: 900px; margin: 0 auto; box-shadow: var(--shadow);
+    }
+    .member-img {
+      width: 100px; height: 100px; border-radius: 50%;
       object-fit: cover; border: 3px solid var(--primary);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 1.45rem; color: #fff;
-      background: linear-gradient(135deg, var(--navy), var(--primary)); }
-    .pi-card .member-img { width: 110px; height: 110px; font-size: 1.8rem; margin: 0; flex-shrink: 0; }
-    .pi-info { flex: 1; min-width: 240px; }
+      font-weight: 800; font-size: 1.55rem; color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+    }
+    .pi-card .member-img { width: 120px; height: 120px; font-size: 2rem; margin: 0; flex-shrink: 0; }
+    .pi-info { flex: 1; min-width: 250px; }
+    .pi-info h3 { font-size: 1.5rem; margin-bottom: 6px; }
 
-    /* STATS */
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; text-align: center; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
-    .stat-num { font-size: 2.35rem; font-weight: 800; color: var(--primary); }
-    .stat-label { color: var(--muted); font-size: .93rem; font-weight: 600; }
+    /* ===== STATS ===== */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 22px; text-align: center; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    .stat-num { font-size: 2.6rem; font-weight: 800; color: var(--primary); }
+    .stat-label { color: var(--muted); font-size: 1rem; font-weight: 600; }
 
-    /* FILTERS */
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 28px; }
-    .chip { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); cursor: pointer; font-size: .85rem; font-weight: 600; }
+    /* ===== FILTERS ===== */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 32px; }
+    .chip {
+      padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; font-size: .95rem; font-weight: 700;
+    }
     .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* TEAM & PROFILE MODAL */
+    /* ===== TEAM & PROFILE MODAL ===== */
     .member { text-align: center; cursor: pointer; }
-    .role { color: var(--primary-dark); font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
-    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
-    .tag { font-size: .73rem; padding: 3px 10px; border-radius: 6px; background: var(--code-bg); color: var(--muted); font-weight: 600; }
-    .profile-links { display: flex; gap: 7px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
-    .profile-links a { font-size: .78rem; padding: 5px 11px; border-radius: 8px;
-      border: 1px solid var(--border); color: var(--primary-dark); font-weight: 700; background: var(--card); }
+    .role { color: var(--primary-dark); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    html[data-theme="dark"] .role { color: var(--primary); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+    .tag { font-size: .8rem; padding: 4px 12px; border-radius: 6px; background: var(--code-bg); color: var(--muted); font-weight: 600; }
+    .profile-links { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+    .profile-links a {
+      font-size: .85rem; padding: 6px 13px; border-radius: 8px;
+      border: 1px solid var(--border); color: var(--primary-dark); font-weight: 700; background: var(--card);
+    }
     .profile-links a:hover { background: var(--primary); color: #fff !important; text-decoration: none; }
 
-    .modal-overlay { position: fixed; inset: 0; z-index: 1000;
-      background: rgba(6,24,44,.72); backdrop-filter: blur(5px);
-      display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(6,24,44,.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
     .modal-overlay.open { display: flex; }
-    .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      max-width: 620px; width: 100%; max-height: 88vh; overflow-y: auto;
-      padding: 32px; position: relative; }
-    .modal-close { position: absolute; top: 14px; right: 16px;
+    .modal-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      max-width: 660px; width: 100%; max-height: 88vh; overflow-y: auto;
+      padding: 36px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.5);
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 16px;
       background: var(--bg-alt); border: 1px solid var(--border);
-      color: var(--text); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; }
-    .modal-section { margin-top: 18px; }
-    .modal-section h4 { color: var(--primary-dark); margin-bottom: 6px; font-size: .95rem; text-transform: uppercase; }
+      color: var(--text); width: 38px; height: 38px; border-radius: 50%;
+      cursor: pointer; font-size: 1.2rem; font-weight: 700;
+    }
+    .modal-section { margin-top: 20px; }
+    .modal-section h4 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1rem; text-transform: uppercase; }
+    html[data-theme="dark"] .modal-section h4 { color: var(--primary); }
 
-    /* PUBLICATIONS */
-    .pub-scroll-btns { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
-    .scroll-arrow { background: var(--card); border: 1px solid var(--border);
-      color: var(--primary); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-weight: 800; }
-    .pub-horizontal { display: flex; gap: 20px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 14px; }
-    .pub-horizontal .card { min-width: 340px; max-width: 370px; flex-shrink: 0; }
-    .pub { border-left: 4px solid var(--primary); padding-left: 18px; }
-    .pub-meta { color: var(--muted); font-size: .86rem; }
-    .pub-actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .scholar-btn { display: inline-flex; align-items: center; padding: 6px 13px;
+    /* ===== PUBLICATIONS ===== */
+    .pub-scroll-btns { display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 16px; }
+    .scroll-arrow {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--primary); width: 44px; height: 44px; border-radius: 50%;
+      cursor: pointer; font-weight: 800; font-size: 1.2rem;
+    }
+    .scroll-arrow:hover { background: var(--primary); color: #fff; }
+    .pub-horizontal { display: flex; gap: 22px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 16px; }
+    .pub-horizontal .card { min-width: 360px; max-width: 390px; flex-shrink: 0; }
+    .pub { border-left: 5px solid var(--primary); padding-left: 20px; }
+    .pub-meta { color: var(--muted); font-size: .93rem; }
+    .pub-actions { margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .scholar-btn {
+      display: inline-flex; align-items: center; padding: 6px 14px;
       border-radius: 999px; background: var(--badge-bg); color: var(--primary-dark) !important;
-      font-size: .8rem; font-weight: 800; }
+      font-size: .85rem; font-weight: 800;
+    }
     .scholar-btn:hover { background: var(--primary); color: #fff !important; text-decoration: none; }
-    .bib-btn { background: transparent; border: 1px solid var(--border); color: var(--muted);
-      padding: 5px 12px; border-radius: 999px; cursor: pointer; font-size: .78rem; font-weight: 600; }
+    .bib-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: .82rem; font-weight: 700;
+    }
     .bib-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-    /* GALLERY */
-    .gallery-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-    .gallery-item { position: relative; overflow: hidden; border-radius: 14px;
-      height: 210px; cursor: pointer; border: 1px solid var(--border); }
+    /* ===== GALLERY ===== */
+    .gallery-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 16px;
+      height: 220px; cursor: pointer; border: 1px solid var(--border);
+    }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
     .gallery-item:hover img { transform: scale(1.08); }
-    .gallery-caption { position: absolute; inset: auto 0 0 0;
-      background: linear-gradient(to top, rgba(6,24,44,.88), transparent);
-      color: #fff; padding: 28px 14px 12px; font-size: .88rem; font-weight: 600; }
-    .lightbox { position: fixed; inset: 0; z-index: 1001;
-      background: rgba(6,24,44,.93); display: none;
-      align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
+    .gallery-caption {
+      position: absolute; inset: auto 0 0 0;
+      background: linear-gradient(to top, rgba(6,24,44,.9), transparent);
+      color: #fff; padding: 32px 16px 14px; font-size: .95rem; font-weight: 700;
+    }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1001;
+      background: rgba(6,24,44,.94); display: none;
+      align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+    }
     .lightbox.open { display: flex; }
-    .lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 12px; }
-    .lightbox p { color: #e6f0f8; margin-top: 14px; font-weight: 600; }
-    .lightbox-close { position: absolute; top: 20px; right: 24px;
-      background: rgba(255,255,255,.15); color: #fff; border: none;
-      width: 42px; height: 42px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; }
+    .lightbox img { max-width: 92vw; max-height: 78vh; border-radius: 14px; }
+    .lightbox p { color: #e6f0f8; margin-top: 16px; font-weight: 700; font-size: 1.05rem; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      background: rgba(255,255,255,.18); color: #fff; border: none;
+      width: 46px; height: 46px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
+    }
 
-    /* FORMS & ACCORDION */
-    form { display: grid; gap: 14px; max-width: 640px; margin: 0 auto; }
-    input, textarea, select { width: 100%; padding: 13px 15px; border-radius: 10px;
+    /* ===== FORMS & ACCORDION ===== */
+    form { display: grid; gap: 16px; max-width: 660px; margin: 0 auto; }
+    input, textarea, select {
+      width: 100%; padding: 14px 16px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      font-size: .96rem; font-family: inherit; }
-    textarea { min-height: 130px; resize: vertical; }
-    .form-msg { text-align: center; font-size: .92rem; margin-top: 8px; }
-    .acc { max-width: 800px; margin: 0 auto; }
-    .acc-item { border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: var(--card); }
-    .acc-head { padding: 16px 20px; cursor: pointer; font-weight: 700; display: flex; justify-content: space-between; }
-    .acc-body { display: none; padding: 0 20px 16px; color: var(--muted); font-size: .95rem; }
+      font-size: 1rem; font-family: inherit;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    .form-msg { text-align: center; font-size: 1rem; margin-top: 10px; font-weight: 600; }
+
+    .acc { max-width: 820px; margin: 0 auto; }
+    .acc-item {
+      border: 1px solid var(--border); border-radius: 14px;
+      margin-bottom: 12px; overflow: hidden; background: var(--card);
+    }
+    .acc-head {
+      padding: 18px 22px; cursor: pointer; font-weight: 700; font-size: 1.05rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .acc-body { display: none; padding: 0 22px 18px; color: var(--muted); font-size: 1rem; }
     .acc-item.open .acc-body { display: block; }
-    .plus { color: var(--primary); font-size: 1.25rem; }
+    .plus { color: var(--primary); font-size: 1.4rem; font-weight: 800; }
 
-    /* CTA & FOOTER */
-    .cta { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: #fff; text-align: center; padding: 74px 20px; }
-    .cta h2 { font-size: 2.05rem; margin-bottom: 12px; }
-    footer { background: var(--navy-deep); color: #bcccdc; padding: 60px 20px 20px; }
-    .footer-grid { display: grid; gap: 36px; grid-template-columns: 2fr 1fr 1fr; max-width: 1180px; margin: 0 auto; }
-    footer h4 { color: #fff; margin-bottom: 14px; }
+    /* ===== CTA & FOOTER ===== */
+    .cta {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #fff; text-align: center; padding: 80px 20px;
+    }
+    .cta h2 { font-size: 2.3rem; margin-bottom: 14px; }
+    .cta p { font-size: 1.15rem; max-width: 700px; margin: 0 auto 28px; }
+
+    footer { background: var(--navy-deep); color: #cbd8e6; padding: 64px 20px 24px; }
+    .footer-grid { display: grid; gap: 40px; grid-template-columns: 2fr 1fr 1fr; max-width: 1200px; margin: 0 auto; }
+    footer h4 { color: #fff; margin-bottom: 16px; font-size: 1.15rem; }
     footer ul { list-style: none; }
-    footer a { color: #9fb3c8; }
-    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,.1);
-      margin-top: 40px; padding-top: 20px; font-size: .87rem; color: #7b98b3; }
+    footer ul li { margin-bottom: 10px; }
+    footer a { color: #a8c1d6; font-size: 1rem; }
+    footer a:hover { color: #fff; }
+    .footer-bottom {
+      text-align: center; border-top: 1px solid rgba(255,255,255,.12);
+      margin-top: 44px; padding-top: 22px; font-size: .95rem; color: #88a6c2;
+    }
 
-    /* RIGHT-MIDDLE SCROLL BUTTON */
-    #topBtn { position: fixed; right: 22px; top: 50%;
-      transform: translateY(-50%) translateX(14px); z-index: 998;
-      width: 48px; height: 48px; border-radius: 50%;
-      border: 2px solid var(--primary); background: var(--navy); color: #fff;
-      font-size: 1.25rem; font-weight: 800; cursor: pointer;
+    /* ===== RIGHT-MIDDLE FLOATING GO-TO-TOP BUTTON ===== */
+    #topBtn {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%) translateX(18px);
+      z-index: 999;
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      border: 3px solid var(--primary);
+      background: var(--navy);
+      color: #fff;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 24px var(--primary-glow);
-      opacity: 0; pointer-events: none; transition: .25s; }
-    #topBtn.show { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
-    #topBtn:hover { background: var(--primary); }
+      box-shadow: 0 10px 28px var(--primary-glow);
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s, background .2s;
+    }
+    #topBtn.show {
+      opacity: 1; pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+    #topBtn:hover {
+      background: var(--primary); color: #fff;
+      transform: translateY(-50%) scale(1.1);
+    }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .footer-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2rem; }
+      .hero h1 { font-size: 2.15rem; }
+      .hero p { font-size: 1.1rem; }
+      .section-title { font-size: 1.75rem; }
+      body { font-size: 17px; }
       .hamburger { display: inline-flex; }
-      nav ul { display: none; position: absolute; top: 66px; left: 0; right: 0;
-        flex-direction: column; background: var(--navy-deep); padding: 16px 24px; gap: 14px; }
+      nav ul {
+        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        flex-direction: column; background: var(--navy-deep);
+        border-bottom: 3px solid var(--primary);
+        padding: 18px 26px; gap: 16px;
+      }
       nav ul.open { display: flex; }
+      #topBtn { right: 14px; width: 48px; height: 48px; }
     }
   </style>
 </head>
 <body>
 
+<!-- ===================== HEADER ===================== -->
 <header>
   <div class="nav">
     <div class="brand" onclick="showPage('home')">
@@ -243,245 +384,701 @@
         <li><a href="#publications" data-nav="publications">Publications</a></li>
         <li><a href="#projects" data-nav="projects">Projects</a></li>
         <li><a href="#gallery" data-nav="gallery">Gallery</a></li>
-        <li><a href="#join" class="nav-join" data-link="join">Join Us</a></li>
+        <li><a href="#join" class="nav-join" data-nav="join">Join Us</a></li>
         <li><a href="#contact" data-nav="contact">Contact</a></li>
       </ul>
     </nav>
     <div class="nav-tools">
-      <button class="icon-btn" id="themeToggle">🌙</button>
-      <button class="icon-btn hamburger" id="hamburger">☰</button>
+      <button class="icon-btn" id="themeToggle" title="Toggle Night Mode">🌙</button>
+      <button class="icon-btn hamburger" id="hamburger" title="Menu">☰</button>
     </div>
   </div>
 </header>
 
 <main>
-  <!-- HOME -->
-  <div class="page active" id="home">
-    <section class="hero">
-      <h1>Molecular &amp; Microbiology Research Laboratory</h1>
-      <p>Advancing molecular discoveries, microbial research and biomedical innovation for global health challenges.</p>
-      <div class="hero-btns">
-        <a href="#research" class="btn-hero" data-link="research">Explore Research</a>
-        <a href="#team" class="btn-hero" data-link="team">Meet Our Team</a>
-      </div>
-    </section>
 
-    <section class="alt">
-      <div class="container">
-        <h2 class="section-title">Principal Investigator</h2>
-        <div class="pi-card">
-          <div class="member-img">SA</div>
-          <div class="pi-info">
-            <h3>Dr. Sakib Ahmed</h3>
-            <div class="role">PhD in Molecular Biology · Lab Director</div>
-            <p>Leads research vision, grants, and collaborations in antimicrobial discovery.</p>
-            <div class="profile-links">
-              <a href="https://scholar.google.com/" target="_blank">Google Scholar</a>
-              <a href="https://orcid.org/" target="_blank">ORCID</a>
-              <a href="https://www.researchgate.net/" target="_blank">ResearchGate</a>
-            </div>
+<!-- ===================== HOME PAGE ===================== -->
+<div class="page active" id="home">
+  <section class="hero">
+    <h1>Molecular &amp; Microbiology Research Laboratory</h1>
+    <p>Advancing molecular discoveries, microbial research and biomedical innovation for global health challenges.</p>
+    <div class="hero-btns">
+      <a href="#research" class="btn-hero" data-link="research">Explore Research</a>
+      <a href="#team" class="btn-hero" data-link="team">Meet Our Team</a>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Principal Investigator</h2>
+      <p class="section-sub">Leading our scientific vision and global collaborations.</p>
+      <div class="pi-card">
+        <div class="member-img">SA</div>
+        <div class="pi-info">
+          <h3>Dr. Sakib Ahmed</h3>
+          <div class="role">PhD in Molecular Biology · Lab Director</div>
+          <p>Leads research vision, grants, and collaborations in antimicrobial discovery and translational microbiology.</p>
+          <div class="profile-links">
+            <a href="https://scholar.google.com/" target="_blank">Google Scholar</a>
+            <a href="https://orcid.org/" target="_blank">ORCID</a>
+            <a href="https://www.researchgate.net/" target="_blank">ResearchGate</a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <div class="container">
-        <h2 class="section-title">Our Research Areas</h2>
-        <p class="section-sub">Multidisciplinary science focused on molecular biology, microbiology, and antimicrobial discovery.</p>
-        <div class="grid">
-          <div class="card"><h3>🧬 Molecular Biology</h3><p>Gene expression, protein function, and molecular mechanisms of disease.</p></div>
-          <div class="card"><h3>🦠 Microbiology</h3><p>Microbial diversity, pathogenesis, and host–microbe interactions.</p></div>
-          <div class="card"><h3>💊 Antimicrobial Discovery</h3><p>Novel therapeutics to combat antimicrobial resistance (AMR).</p></div>
-          <div class="card"><h3>🔬 Biomedical Research</h3><p>Translational science connecting lab discoveries to public health.</p></div>
-        </div>
+  <section>
+    <div class="container">
+      <h2 class="section-title">Our Research Areas</h2>
+      <p class="section-sub">Multidisciplinary science focused on molecular biology, microbiology, and antimicrobial discovery.</p>
+      <div class="grid">
+        <div class="card"><h3>🧬 Molecular Biology</h3><p>Gene expression, protein function, and molecular mechanisms of disease.</p></div>
+        <div class="card"><h3>🦠 Microbiology</h3><p>Microbial diversity, pathogenesis, and host–microbe interactions.</p></div>
+        <div class="card"><h3>💊 Antimicrobial Discovery</h3><p>Novel therapeutics to combat antimicrobial resistance (AMR).</p></div>
+        <div class="card"><h3>🔬 Biomedical Research</h3><p>Translational science connecting lab discoveries to public health.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="alt">
-      <div class="container">
-        <h2 class="section-title">About MMR Lab</h2>
-        <p class="section-sub">MMR Lab is a multidisciplinary research laboratory focused on molecular biology, microbiology, biomedical research and antimicrobial discovery.</p>
-        <div class="grid">
-          <div class="card"><span class="badge">Mission</span><h3>Understand Biological Systems</h3><p>We investigate molecular and microbial mechanisms that drive health and disease.</p></div>
-          <div class="card"><span class="badge">Vision</span><h3>Translate Discoveries</h3><p>We turn scientific insights into real-world solutions for human health.</p></div>
-          <div class="card"><span class="badge">Values</span><h3>Rigour &amp; Collaboration</h3><p>Open, reproducible science built through national and global partnerships.</p></div>
-        </div>
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">About MMR Lab</h2>
+      <p class="section-sub">MMR Lab is a multidisciplinary research laboratory focused on molecular biology, microbiology, biomedical research and antimicrobial discovery. Our mission is to understand biological systems and translate scientific discoveries into solutions for human health.</p>
+      <div class="grid">
+        <div class="card"><span class="badge">Mission</span><h3>Understand Biological Systems</h3><p>We investigate molecular and microbial mechanisms that drive health and disease.</p></div>
+        <div class="card"><span class="badge">Vision</span><h3>Translate Discoveries</h3><p>We turn scientific insights into real-world solutions for human health.</p></div>
+        <div class="card"><span class="badge">Values</span><h3>Rigour &amp; Collaboration</h3><p>Open, reproducible science built through national and global partnerships.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <div class="container">
-        <h2 class="section-title">Research Projects</h2>
-        <p class="section-sub">Ongoing and completed research initiatives.</p>
-        <div class="grid">
-          <div class="card"><span class="badge">Active</span><h3>AMR Surveillance Network</h3><p>Tracking resistance patterns in clinical isolates.</p></div>
-          <div class="card"><span class="badge">Active</span><h3>Novel Antimicrobial Screening</h3><p>Identifying candidate compounds from natural sources.</p></div>
-          <div class="card"><span class="badge">Completed</span><h3>Microbiome Biomarkers</h3><p>Discovering microbial signatures of disease.</p></div>
-        </div>
+  <section>
+    <div class="container">
+      <h2 class="section-title">Research Projects</h2>
+      <p class="section-sub">Ongoing and completed research initiatives.</p>
+      <div class="grid">
+        <div class="card"><span class="badge">Active</span><h3>AMR Surveillance Network</h3><p>Tracking resistance patterns in clinical isolates to guide treatment.</p></div>
+        <div class="card"><span class="badge">Active</span><h3>Novel Antimicrobial Screening</h3><p>Identifying candidate compounds from natural and synthetic sources.</p></div>
+        <div class="card"><span class="badge">Completed</span><h3>Microbiome Biomarkers</h3><p>Discovering microbial signatures associated with disease states.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="alt">
-      <div class="container">
-        <h2 class="section-title">Latest Publications</h2>
-        <p class="section-sub">Selected peer-reviewed outputs from our lab.</p>
-        <div class="pub-scroll-btns">
-          <button class="scroll-arrow" onclick="scrollPubs(-1)">‹</button>
-          <button class="scroll-arrow" onclick="scrollPubs(1)">›</button>
-        </div>
-        <div class="pub-horizontal" id="homePubs">
-          <div class="card pub">
-            <span class="badge">2025</span>
-            <h3>AMR surveillance in clinical isolates</h3>
-            <p class="pub-meta">Author A, Lab PI · J. Antimicrob. Chemother.</p>
-            <div class="pub-actions">
-              <a href="https://doi.org/10.1093/jac/dkad123" target="_blank">DOI ↗</a>
-              <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
-              <button class="bib-btn" onclick="copyBib('10.1093/jac/dkad123', this)">BibTeX</button>
-            </div>
-          </div>
-          <div class="card pub">
-            <span class="badge">2024</span>
-            <h3>Host–microbe interactions in infectious disease</h3>
-            <p class="pub-meta">Author A, Lab PI · Nat. Rev. Microbiol.</p>
-            <div class="pub-actions">
-              <a href="https://doi.org/10.1038/s41579-023-00999-9" target="_blank">DOI ↗</a>
-              <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
-              <button class="bib-btn" onclick="copyBib('10.1038/s41579-023-00999-9', this)">BibTeX</button>
-            </div>
-          </div>
-          <div class="card pub">
-            <span class="badge">2024</span>
-            <h3>Novel antimicrobial compounds from natural sources</h3>
-            <p class="pub-meta">Author B, Lab PI · Antimicrob. Agents Chemother.</p>
-            <div class="pub-actions">
-              <a href="https://doi.org/10.1128/aac.01234-23" target="_blank">DOI ↗</a>
-              <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
-              <button class="bib-btn" onclick="copyBib('10.1128/aac.01234-23', this)">BibTeX</button>
-            </div>
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Latest Publications</h2>
+      <p class="section-sub">Selected peer-reviewed outputs from our lab.</p>
+      <div class="pub-scroll-btns">
+        <button class="scroll-arrow" onclick="scrollPubs(-1)">‹</button>
+        <button class="scroll-arrow" onclick="scrollPubs(1)">›</button>
+      </div>
+      <div class="pub-horizontal" id="homePubs">
+        <div class="card pub">
+          <span class="badge">2025 · Article</span>
+          <h3>AMR surveillance in clinical isolates: a multi-center study</h3>
+          <p class="pub-meta">Author A, Author B, Lab PI · J. Antimicrob. Chemother.</p>
+          <div class="pub-actions">
+            <a href="https://doi.org/10.1093/jac/dkad123" target="_blank">DOI ↗</a>
+            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
+            <button class="bib-btn" onclick="copyBib('10.1093/jac/dkad123', this)">BibTeX</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <h2 class="section-title">Research Impact</h2>
-        <div class="stats">
-          <div class="stat"><div class="stat-num" data-count="25">0</div><div class="stat-label">Publications</div></div>
-          <div class="stat"><div class="stat-num" data-count="10">0</div><div class="stat-label">Research Projects</div></div>
-          <div class="stat"><div class="stat-num" data-count="15">0</div><div class="stat-label">Researchers</div></div>
-          <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">Collaborations</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta">
-      <h2>Advancing Discoveries For A Healthier Future</h2>
-      <p>MMR Lab is dedicated to innovative research in molecular biology, microbiology, and biomedical sciences.</p>
-      <a href="#join" class="btn-hero" data-link="join">Join Our Lab</a>
-    </section>
-  </div>
-
-  <!-- RESEARCH -->
-  <div class="page" id="research">
-    <section>
-      <div class="container">
-        <h2 class="section-title">Research Areas</h2>
-        <div class="grid">
-          <div class="card"><h3>Molecular Biology</h3><p>Gene expression, protein function, disease mechanisms.</p></div>
-          <div class="card"><h3>Microbiology</h3><p>Microbial diversity, pathogenesis, host–microbe interactions.</p></div>
-          <div class="card"><h3>Antimicrobial Discovery</h3><p>Novel therapeutics against AMR.</p></div>
-          <div class="card"><h3>Biomedical Research</h3><p>Translational science for public health.</p></div>
-        </div>
-      </div>
-    </section>
-    <section class="alt">
-      <div class="container">
-        <h2 class="section-title">Selected Grants</h2>
-        <div class="grid">
-          <div class="card"><span class="badge">Active · 2024–2027</span><h3>AMR Surveillance Network</h3><p>Funder: National Research Foundation</p></div>
-          <div class="card"><span class="badge">Active · 2023–2026</span><h3>Antimicrobial Screening</h3><p>Funder: Ministry of Health</p></div>
-          <div class="card"><span class="badge">Completed</span><h3>Microbiome Biomarkers</h3><p>Funder: University Fund</p></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- TEAM -->
-  <div class="page" id="team">
-    <section>
-      <div class="container">
-        <h2 class="section-title">Our Team</h2>
-        <div class="filter-bar" id="teamFilters">
-          <button class="chip active" data-filter="all">All</button>
-          <button class="chip" data-filter="pi">PI</button>
-          <button class="chip" data-filter="postdoc">Postdocs</button>
-          <button class="chip" data-filter="student">Students</button>
-          <button class="chip" data-filter="collab">Collaborators</button>
-        </div>
-        <div class="grid" id="teamGrid"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- PUBLICATIONS -->
-  <div class="page" id="publications">
-    <section>
-      <div class="container">
-        <h2 class="section-title">Publications</h2>
-        <div class="grid" id="pubGrid"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- PROJECTS -->
-  <div class="page" id="projects">
-    <section>
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="grid">
-          <div class="card"><span class="badge">Active</span><h3>AMR Surveillance</h3><p>Tracking resistance patterns.</p></div>
-          <div class="card"><span class="badge">Active</span><h3>Antimicrobial Screening</h3><p>Identifying novel compounds.</p></div>
-          <div class="card"><span class="badge">Completed</span><h3>Microbiome Biomarkers</h3><p>Discovering disease signatures.</p></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- GALLERY -->
-  <div class="page" id="gallery">
-    <section>
-      <div class="container">
-        <h2 class="section-title">Photo Gallery</h2>
-        <div class="gallery-grid" id="galleryGrid"></div>
-      </div>
-    </section>
-  </div>
-
-  <!-- JOIN -->
-  <div class="page" id="join">
-    <section>
-      <div class="container">
-        <h2 class="section-title">Join Our Lab</h2>
-        <form id="applyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <input type="text" name="name" placeholder="Full name" required>
-          <input type="email" name="email" placeholder="Email" required>
-          <select name="position">
-            <option>Graduate Student</option>
-            <option>Postdoctoral Fellow</option>
-            <option>Intern</option>
-            <option>Collaborator</option>
-          </select>
-          <textarea name="message" placeholder="Tell us about your research interest" required></textarea>
-          <button type="submit" class="btn btn-solid">Submit Application</button>
-          <div class="form-msg" id="applyMsg"></div>
-        </form>
-        <div class="acc" style="margin-top:40px">
-          <div class="acc-item">
-            <div class="acc-head">What are the eligibility requirements? <span class="plus">+</span></div>
-            <div class="acc-body">Background in biology, microbiology, biochemistry, or related fields. Strong motivation and willingness to learn.</div>
+        <div class="card pub">
+          <span class="badge">2024 · Review</span>
+          <h3>Host–microbe interactions in infectious disease</h3>
+          <p class="pub-meta">Author A, Lab PI · Nat. Rev. Microbiol.</p>
+          <div class="pub-actions">
+            <a href="https://doi.org/10.1038/s41579-023-00999-9" target="_blank">DOI ↗</a>
+            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
+            <button class="bib-btn" onclick="copyBib('10.1038/s41579-023-00999-9', this)">BibTeX</button>
           </div>
-          <div class="acc-item">
-            <div class="
+        </div>
+        <div class="card pub">
+          <span class="badge">2024 · Article</span>
+          <h3>Novel antimicrobial compounds from natural sources</h3>
+          <p class="pub-meta">Author B, Lab PI · Antimicrob. Agents Chemother.</p>
+          <div class="pub-actions">
+            <a href="https://doi.org/10.1128/aac.01234-23" target="_blank">DOI ↗</a>
+            <a class="scholar-btn" href="https://scholar.google.com/" target="_blank">Scholar ↗</a>
+            <button class="bib-btn" onclick="copyBib('10.1128/aac.01234-23', this)">BibTeX</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Research Impact</h2>
+      <p class="section-sub">Key numbers at a glance.</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" data-count="25">0</div><div class="stat-label">Publications</div></div>
+        <div class="stat"><div class="stat-num" data-count="10">0</div><div class="stat-label">Research Projects</div></div>
+        <div class="stat"><div class="stat-num" data-count="15">0</div><div class="stat-label">Researchers</div></div>
+        <div class="stat"><div class="stat-num" data-count="5">0</div><div class="stat-label">Collaborations</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Advancing Discoveries For A Healthier Future</h2>
+    <p>MMR Lab is dedicated to innovative research in molecular biology, microbiology, and biomedical sciences.</p>
+    <a href="#join" class="btn-hero" data-link="join">Join Our Lab</a>
+  </section>
+</div>
+
+<!-- ===================== RESEARCH PAGE ===================== -->
+<div class="page" id="research">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Research Areas</h2>
+      <p class="section-sub">Core areas of scientific inquiry at MMR Lab.</p>
+      <div class="grid">
+        <div class="card"><h3>Molecular Biology</h3><p>Gene expression, protein function, and molecular mechanisms of disease.</p></div>
+        <div class="card"><h3>Microbiology</h3><p>Microbial diversity, pathogenesis, and host–microbe interactions.</p></div>
+        <div class="card"><h3>Antimicrobial Discovery</h3><p>Novel therapeutics to combat antimicrobial resistance (AMR).</p></div>
+        <div class="card"><h3>Biomedical Research</h3><p>Translational science connecting lab discoveries to public health.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="container">
+      <h2 class="section-title">Methods &amp; Facilities</h2>
+      <p class="section-sub">Core techniques and platforms used by our researchers.</p>
+      <div class="grid">
+        <div class="card"><h3>Molecular Assays</h3><p>PCR, qPCR, sequencing, cloning, and protein expression.</p></div>
+        <div class="card"><h3>Microbial Culture</h3><p>Isolation, identification, and antimicrobial susceptibility testing.</p></div>
+        <div class="card"><h3>Bioinformatics</h3><p>Genomic analysis, phylogenetics, and data pipelines.</p></div>
+        <div class="card"><h3>Microscopy</h3><p>Fluorescence and brightfield imaging for cellular studies.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Selected Grants</h2>
+      <p class="section-sub">Funding that supports our research mission.</p>
+      <div class="grid">
+        <div class="card"><span class="badge">Active · 2024–2027</span><h3>AMR Surveillance Network</h3><p><strong>Funder:</strong> National Research Foundation · <strong>Award:</strong> $450,000</p></div>
+        <div class="card"><span class="badge">Active · 2023–2026</span><h3>Antimicrobial Screening</h3><p><strong>Funder:</strong> Ministry of Health · <strong>Award:</strong> $280,000</p></div>
+        <div class="card"><span class="badge">Completed · 2021–2023</span><h3>Microbiome Biomarkers</h3><p><strong>Funder:</strong> University Fund · <strong>Award:</strong> $120,000</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== TEAM PAGE ===================== -->
+<div class="page" id="team">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Our Team</h2>
+      <p class="section-sub">Click any card to view the full researcher profile.</p>
+      <div class="filter-bar" id="teamFilters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="pi">Principal Investigator</button>
+        <button class="chip" data-filter="postdoc">Postdocs</button>
+        <button class="chip" data-filter="student">Students</button>
+        <button class="chip" data-filter="collab">Collaborators</button>
+      </div>
+      <div class="grid" id="teamGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PUBLICATIONS PAGE ===================== -->
+<div class="page" id="publications">
+  <section>
+    <div class="container">
+      <h2 class="section-title">All Publications</h2>
+      <p class="section-sub">Filter by year or type. Click Scholar for citations or BibTeX to copy reference.</p>
+      <div class="filter-bar" id="pubFilters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="2025">2025</button>
+        <button class="chip" data-filter="2024">2024</button>
+        <button class="chip" data-filter="review">Reviews</button>
+      </div>
+      <div class="grid" id="pubGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PROJECTS PAGE ===================== -->
+<div class="page" id="projects">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Research Projects</h2>
+      <p class="section-sub">Ongoing and completed projects at MMR Lab.</p>
+      <div class="filter-bar" id="projFilters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="active">Active</button>
+        <button class="chip" data-filter="completed">Completed</button>
+      </div>
+      <div class="grid" id="projGrid">
+        <div class="card" data-status="active"><span class="badge">Active</span><h3>AMR Surveillance Network</h3><p>Tracking resistance patterns in clinical isolates to inform treatment guidelines.</p></div>
+        <div class="card" data-status="active"><span class="badge">Active</span><h3>Novel Antimicrobial Screening</h3><p>Identifying candidate compounds from natural and synthetic sources.</p></div>
+        <div class="card" data-status="completed"><span class="badge">Completed</span><h3>Microbiome &amp; Disease Biomarkers</h3><p>Discovering microbial signatures associated with disease states.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== GALLERY PAGE ===================== -->
+<div class="page" id="gallery">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Photo Gallery</h2>
+      <p class="section-sub">Moments from our laboratory, fieldwork, and events. Click a photo to enlarge.</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== JOIN PAGE ===================== -->
+<div class="page" id="join">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Join Our Lab</h2>
+      <p class="section-sub">We welcome motivated students, postdocs, and collaborators.</p>
+      <div class="grid" style="margin-bottom:50px;">
+        <div class="card"><h3>Graduate Students</h3><p>Opportunities for MSc and PhD candidates in molecular and microbiology research.</p></div>
+        <div class="card"><h3>Postdoctoral Fellows</h3><p>Funded and fellowship-based positions in our core research areas.</p></div>
+        <div class="card"><h3>Undergraduates</h3><p>Hands-on summer and semester research internships.</p></div>
+      </div>
+
+      <h3 style="text-align:center;font-size:1.5rem;margin-bottom:20px;">Application Form</h3>
+      <form id="applyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Full name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+        <select name="position" required>
+          <option value="">Select position</option>
+          <option>Graduate Student (MSc/PhD)</option>
+          <option>Postdoctoral Fellow</option>
+          <option>Undergraduate Intern</option>
+          <option>Collaborator</option>
+        </select>
+        <textarea name="message" placeholder="Tell us about your research interest and experience" required></textarea>
+        <button type="submit" class="btn btn-solid">Submit Application</button>
+        <div class="form-msg" id="applyMsg"></div>
+      </form>
+
+      <h3 style="text-align:center;font-size:1.5rem;margin-top:60px;margin-bottom:20px;">Frequently Asked Questions</h3>
+      <div class="acc">
+        <div class="acc-item">
+          <div class="acc-head">What are the eligibility requirements? <span class="plus">+</span></div>
+          <div class="acc-body">Background in biology, microbiology, biochemistry, or related fields. Strong motivation and willingness to learn.</div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head">How do I apply? <span class="plus">+</span></div>
+          <div class="acc-body">Fill out the application form above with your CV and a brief statement of research interest.</div>
+        </div>
+        <div class="acc-item">
+          <div class="acc-head">Are funded positions available? <span class="plus">+</span></div>
+          <div class="acc-body">Funded and fellowship-based positions vary by project. Contact us for current openings.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT PAGE ===================== -->
+<div class="page" id="contact">
+  <section>
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">Reach out for collaborations, questions, or general inquiries.</p>
+      <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="name" placeholder="Your name" required>
+        <input type="email" name="email" placeholder="Your email" required>
+        <select name="subject" required>
+          <option value="">Select a subject</option>
+          <option>Collaboration</option>
+          <option>Join the lab</option>
+          <option>General inquiry</option>
+        </select>
+        <textarea name="message" placeholder="Your message" required></textarea>
+        <button type="submit" class="btn btn-solid">Send Message</button>
+        <div class="form-msg" id="contactMsg"></div>
+      </form>
+
+      <div class="grid" style="margin-top:50px;">
+        <div class="card"><h3>📧 Email</h3><p><a href="mailto:mmrlab@example.com">mmrlab@example.com</a></p></div>
+        <div class="card"><h3>📞 Phone</h3><p>+880 1XXX-XXXXXX</p></div>
+        <div class="card"><h3>📍 Location</h3><p>Department of Microbiology, University Name, Dhaka, Bangladesh</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>MMR LAB</h4>
+      <p>Molecular &amp; Microbiology Research Laboratory. Advancing molecular discovery, microbial research, and biomedical innovation.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home" data-link="home">Home</a></li>
+        <li><a href="#research" data-link="research">Research</a></li>
+        <li><a href="#team" data-link="team">Team</a></li>
+        <li><a href="#publications" data-link="publications">Publications</a></li>
+        <li><a href="#gallery" data-link="gallery">Gallery</a></li>
+        <li><a href="#join" data-link="join">Join Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>Department of Microbiology</li>
+        <li>University Name, Dhaka, Bangladesh</li>
+        <li><a href="mailto:mmrlab@example.com">mmrlab@example.com</a></li>
+        <li>+880 1XXX-XXXXXX</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 MMR Lab | All Rights Reserved</div>
+</footer>
+
+<!-- RIGHT-MIDDLE GO TO TOP BUTTON -->
+<button id="topBtn" title="Go to top">↑</button>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+  <p id="lightboxCap"></p>
+</div>
+
+<script>
+/* ===================== 1. DATA ===================== */
+const TEAM = [
+  {
+    name: "Dr. Sakib Ahmed", type: "pi", role: "Principal Investigator",
+    degree: "PhD in Molecular Biology",
+    bio: "Leads research vision, grants, and collaborations in antimicrobial discovery.",
+    longBio: "Dr. Sakib Ahmed has over 10 years of experience in molecular microbiology and antimicrobial resistance surveillance. His lab focuses on translating molecular findings into rapid diagnostics and novel therapeutics.",
+    email: "sakib@example.com", tags: ["Molecular Biology", "AMR", "Genomics"],
+    scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: "https://www.researchgate.net/"
+  },
+  {
+    name: "Dr. A. Rahman", type: "postdoc", role: "Postdoctoral Researcher",
+    degree: "PhD in Microbiology",
+    bio: "Focused on microbial pathogenesis and host immune response.",
+    longBio: "Investigates host-pathogen interactions using clinical isolates and in vitro infection models.",
+    email: "rahman@example.com", tags: ["Microbiology", "Assays", "Pathogenesis"],
+    scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: "https://www.researchgate.net/"
+  },
+  {
+    name: "M. Hasan", type: "student", role: "Graduate Student",
+    degree: "MSc / PhD Candidate",
+    bio: "Investigating antimicrobial screening pipelines and bioinformatics.",
+    longBio: "Works on genome mining and computational screening of natural antimicrobial peptides.",
+    email: "hasan@example.com", tags: ["Bioinformatics", "Screening"],
+    scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: ""
+  },
+  {
+    name: "Dr. S. Chowdhury", type: "collab", role: "Collaborator",
+    degree: "Partner Institution",
+    bio: "Joint research on global health and AMR surveillance.",
+    longBio: "Coordinates multi-center surveillance networks and international grant collaborations.",
+    email: "chowdhury@example.com", tags: ["Global Health", "Epidemiology"],
+    scholar: "https://scholar.google.com/", orcid: "https://orcid.org/", rg: ""
+  }
+];
+
+const PUBS = [
+  {
+    year: "2025", type: "article",
+    title: "AMR surveillance in clinical isolates: a multi-center study",
+    authors: "Author A, Author B, Lab PI",
+    journal: "Journal of Antimicrobial Chemotherapy",
+    doi: "10.1093/jac/dkad123"
+  },
+  {
+    year: "2024", type: "review",
+    title: "Host–microbe interactions in infectious disease",
+    authors: "Author A, Lab PI",
+    journal: "Nature Reviews Microbiology",
+    doi: "10.1038/s41579-023-00999-9"
+  },
+  {
+    year: "2024", type: "article",
+    title: "Novel antimicrobial compounds from natural sources",
+    authors: "Author B, Lab PI",
+    journal: "Antimicrobial Agents and Chemotherapy",
+    doi: "10.1128/aac.01234-23"
+  }
+];
+
+const GALLERY = [
+  { img: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80", cap: "Microscopy & Cell Culture Lab" },
+  { img: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80", cap: "Molecular Assays & PCR Setup" },
+  { img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80", cap: "Research Team in Discussion" },
+  { img: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=800&q=80", cap: "Antimicrobial Screening Plate" },
+  { img: "https://images.unsplash.com/photo-1554475901-4538ddfbccc2?auto=format&fit=crop&w=800&q=80", cap: "Laboratory Benchtop Work" },
+  { img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80", cap: "Sample Preparation" }
+];
+
+/* ===================== 2. ROUTER ===================== */
+const pages = document.querySelectorAll('.page');
+const navLinks = document.querySelectorAll('[data-nav]');
+const navList = document.getElementById('navList');
+
+function showPage(id) {
+  if (!document.getElementById(id)) id = 'home';
+  pages.forEach(p => p.classList.toggle('active', p.id === id));
+  navLinks.forEach(a => a.classList.toggle('active', a.dataset.nav === id));
+  navList.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  location.hash = id;
+}
+
+document.querySelectorAll('[data-nav], [data-link]').forEach(el => {
+  el.addEventListener('click', e => {
+    const id = el.dataset.nav || el.dataset.link;
+    e.preventDefault();
+    showPage(id);
+  });
+});
+
+window.addEventListener('hashchange', () => showPage(location.hash.replace('#', '') || 'home'));
+window.addEventListener('load', () => showPage(location.hash.replace('#', '') || 'home'));
+document.getElementById('hamburger').addEventListener('click', () => navList.classList.toggle('open'));
+
+/* ===================== 3. NIGHT MODE ===================== */
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeToggle');
+const saved = localStorage.getItem('mmr-theme');
+if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  root.setAttribute('data-theme', 'dark');
+}
+updateThemeBtn();
+
+themeBtn.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  localStorage.setItem('mmr-theme', next);
+  updateThemeBtn();
+});
+
+function updateThemeBtn() {
+  themeBtn.textContent = root.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+}
+
+/* ===================== 4. RENDER TEAM ===================== */
+const teamGrid = document.getElementById('teamGrid');
+teamGrid.innerHTML = TEAM.map((m, i) => {
+  const initials = m.name.replace(/Dr\.?\s*/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const links = [];
+  if (m.scholar) links.push(`<a href="${m.scholar}" target="_blank">Scholar</a>`);
+  if (m.orcid) links.push(`<a href="${m.orcid}" target="_blank">ORCID</a>`);
+  if (m.rg) links.push(`<a href="${m.rg}" target="_blank">ResearchGate</a>`);
+  return `
+    <div class="card member" data-role="${m.type}" onclick="openProfile(${i})">
+      <div class="member-img" style="margin:0 auto 16px;">${initials}</div>
+      <h3>${m.name}</h3>
+      <div class="role">${m.role} · ${m.degree}</div>
+      <p>${m.bio}</p>
+      <div class="tag-list">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="profile-links">${links.join('')}</div>
+    </div>`;
+}).join('');
+
+function openProfile(idx) {
+  const m = TEAM[idx];
+  const initials = m.name.replace(/Dr\.?\s*/g, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const links = [];
+  if (m.scholar) links.push(`<a href="${m.scholar}" target="_blank">Google Scholar ↗</a>`);
+  if (m.orcid) links.push(`<a href="${m.orcid}" target="_blank">ORCID ↗</a>`);
+  if (m.rg) links.push(`<a href="${m.rg}" target="_blank">ResearchGate ↗</a>`);
+  if (m.email) links.push(`<a href="mailto:${m.email}">Email ↗</a>`);
+
+  document.getElementById('modalContent').innerHTML = `
+    <div class="pi-card" style="box-shadow:none;padding:0;border:none;background:transparent;flex-direction:column;text-align:center;">
+      <div class="member-img" style="margin:0 auto 14px;">${initials}</div>
+      <h3 style="font-size:1.5rem;margin-bottom:4px;">${m.name}</h3>
+      <div class="role">${m.role} · ${m.degree}</div>
+      <div class="tag-list">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="modal-section">
+      <h4>Biography</h4>
+      <p>${m.longBio}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Research Interests</h4>
+      <p>${m.tags.join(", ")}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Profiles &amp; Contact</h4>
+      <div class="profile-links" style="justify-content:flex-start;">${links.join('')}</div>
+    </div>
+  `;
+  document.getElementById('profileModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('profileModal').classList.remove('open');
+}
+document.getElementById('profileModal').addEventListener('click', e => {
+  if (e.target.id === 'profileModal') closeModal();
+});
+
+/* ===================== 5. RENDER PUBLICATIONS ===================== */
+const pubGrid = document.getElementById('pubGrid');
+pubGrid.innerHTML = PUBS.map(p => `
+  <div class="card pub" data-year="${p.year}" data-type="${p.type}">
+    <span class="badge">${p.year} · ${p.type}</span>
+    <h3>${p.title}</h3>
+    <p class="pub-meta">${p.authors} · ${p.journal}</p>
+    <div class="pub-actions">
+      <a href="https://doi.org/${p.doi}" target="_blank">DOI ↗</a>
+      <a class="scholar-btn" href="https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}" target="_blank">Scholar ↗</a>
+      <button class="bib-btn" onclick="copyBib('${p.doi}', this)">BibTeX</button>
+    </div>
+  </div>
+`).join('');
+
+/* ===================== 6. RENDER GALLERY ===================== */
+const galleryGrid = document.getElementById('galleryGrid');
+galleryGrid.innerHTML = GALLERY.map((g, i) => `
+  <div class="gallery-item" onclick="openLightbox(${i})">
+    <img src="${g.img}" alt="${g.cap}">
+    <div class="gallery-caption">${g.cap}</div>
+  </div>
+`).join('');
+
+function openLightbox(i) {
+  document.getElementById('lightboxImg').src = GALLERY[i].img;
+  document.getElementById('lightboxCap').textContent = GALLERY[i].cap;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target.id === 'lightbox') closeLightbox();
+});
+
+/* ===================== 7. FILTERS ===================== */
+function setupFilter(containerId, gridId, attr) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const grid = document.getElementById(gridId);
+  container.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const val = chip.dataset.filter;
+      grid.querySelectorAll(`[data-${attr}]`).forEach(item => {
+        const show = val === 'all' || item.dataset[attr] === val;
+        item.style.display = show ? '' : 'none';
+      });
+    });
+  });
+}
+setupFilter('teamFilters', 'teamGrid', 'role');
+setupFilter('pubFilters', 'pubGrid', 'year');
+setupFilter('projFilters', 'projGrid', 'status');
+
+/* ===================== 8. COUNTERS ===================== */
+const counters = document.querySelectorAll('[data-count]');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = +el.dataset.count;
+    let n = 0;
+    const step = Math.max(1, Math.ceil(target / 40));
+    const timer = setInterval(() => {
+      n += step;
+      if (n >= target) { n = target; clearInterval(timer); }
+      el.textContent = n + '+';
+    }, 25);
+    io.unobserve(el);
+  });
+}, { threshold: 0.4 });
+counters.forEach(c => io.observe(c));
+
+/* ===================== 9. ACCORDION ===================== */
+document.querySelectorAll('.acc-head').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+});
+
+/* ===================== 10. SCROLL PUBS ===================== */
+function scrollPubs(dir) {
+  const el = document.getElementById('homePubs');
+  if (el) el.scrollBy({ left: dir * 380, behavior: 'smooth' });
+}
+
+/* ===================== 11. BIBTEX COPY ===================== */
+function copyBib(doi, btn) {
+  const text = `@article{${doi.replace(/[^a-zA-Z0-9]/g, '')},\n  doi = {${doi}}\n}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = old, 1800);
+  });
+}
+
+/* ===================== 12. FORMS (Formspree) ===================== */
+function setupForm(formId, msgId) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById(msgId);
+    const action = form.getAttribute('action');
+    if (action.includes('YOUR_FORM_ID')) {
+      msg.textContent = '⚠️ Replace YOUR_FORM_ID with your Formspree ID.';
+      msg.style.color = '#b45309';
+      return;
+    }
+    msg.textContent = 'Sending...';
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (res.ok) {
+        form.reset();
+        msg.textContent = '✅ Sent successfully! We will get back to you soon.';
+        msg.style.color = '#0f766e';
+      } else {
+        msg.textContent = '❌ Error sending. Please try again.';
+        msg.style.color = '#b91c1c';
+      }
+    } catch {
+      msg.textContent = '❌ Network error. Please try again.';
+      msg.style.color = '#b91c1c';
+    }
+  });
+}
+setupForm('applyForm', 'applyMsg');
+setupForm('contactForm', 'contactMsg');
+
+/* ===================== 13. RIGHT-MIDDLE GO-TO-TOP BUTTON ===================== */
+const topBtn = document.getElementById('topBtn');
+window.addEventListener('scroll', () => {
+  topBtn.classList.toggle('show', window.scrollY > 250);
+});
+topBtn.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
